@@ -1,5 +1,7 @@
 const { Router } = require('express');
 const rotasAutenticacao = require('./autenticacao.rotas');
+const rotasCategorias = require('./categorias.rotas');
+const rotasItens = require('./itens.rotas');
 
 /**
  * Ponto único de montagem das rotas da API.
@@ -17,8 +19,9 @@ rotas.get('/', (req, res) => {
 });
 
 rotas.use('/auth', rotasAutenticacao);
+rotas.use('/categorias', rotasCategorias);
+rotas.use('/itens', rotasItens);
 
-// Próximos blocos: /categorias, /itens, /emprestimos, /painel,
-// /notificacoes e /publico.
+// Próximos blocos: /emprestimos, /painel, /notificacoes e /publico.
 
 module.exports = rotas;
