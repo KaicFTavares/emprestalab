@@ -129,14 +129,18 @@ CREATE INDEX IF NOT EXISTS idx_notificacoes_usuario ON notificacoes (usuario_id,
 -- Centraliza o cálculo do atraso em um único lugar (usada pelo histórico e
 -- pelo painel). "atrasado" é derivado, nunca armazenado.
 -- ---------------------------------------------------------------------------
-CREATE OR REPLACE VIEW vw_emprestimos AS
+-- O DROP é necessário porque o PostgreSQL não permite trocar o tipo de uma
+-- coluna de view com CREATE OR REPLACE.
+DROP VIEW IF EXISTS vw_emprestimos;
+
+CREATE VIEW vw_emprestimos AS
 SELECT
   e.id,
   e.status,
-  e.data_inicio_prevista,
-  e.data_retirada,
-  e.data_prevista,
-  e.data_devolucao,
+  e.data_inicio_prevista::text AS data_inicio_prevista,
+  e.data_retirada::text       AS data_retirada,
+  e.data_prevista::text        AS data_prevista,
+  e.data_devolucao::text       AS data_devolucao,
   e.observacao,
   e.estado_devolucao,
   u.id   AS usuario_id,
