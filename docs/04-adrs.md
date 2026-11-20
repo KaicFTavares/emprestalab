@@ -1,0 +1,90 @@
+# 04 — Decisões de arquitetura (ADRs)
+
+Cada registro segue o formato: contexto, decisão, alternativas, consequências.
+
+## ADR-001 — Adicionar `data_inicio_prevista` ao modelo de empréstimos
+
+**Data:** 20/11/2026
+**Status:** aceito
+
+**Contexto.** O modelo relacional da proposta tinha `data_retirada` e `data_prevista`.
+Ao implementar a RN04 (disponibilidade por período), ficou claro o problema: uma
+solicitação aprovada ainda não tem `data_retirada` — a retirada só acontece no dia
+combinado. Sem saber quando o item foi reservado, a consulta de sobreposição de períodos
+não consegue decidir se aquela unidade está comprometida.
+
+**Decisão.** Separar dois conceitos que estavam no mesmo campo:
+
+- `data_inicio_prevista` (DATE, NOT NULL): dia combinado para a retirada, informado pelo aluno;
+- `data_retirada` (DATE, NULL): dia em que a retirada aconteceu de fato.
+
+A disponibilidade usa `COALESCE(data_retirada, data_inicio_prevista)` como início do
+período ocupado. O fim continua sendo `data_prevista`.
+
+**Alternativas descartadas.**
+
+1. *Usar `data_solicitacao` como início.* Errado: um aluno pode solicitar hoje para retirar
+   na semana que vem, e o item não fica preso nesse intervalo intermediário.
+2. *Sobrescrever `data_retirada` na aprovação.* Perde a informação de quando a retirada
+   ocorreu de fato, necessária para calcular atraso e histórico.
+
+**Consequências.** Uma coluna a mais, uma restrição (`data_retirada >= data_inicio_prevista`)
+e um `COALESCE` na consulta. Em troca, a regra central do domínio funciona nos três estados
+que importam: solicitado, aprovado e retirado.
+
+---
+
+## ADR-002 — Sessões armazenadas no PostgreSQL
+
+**Data:** 20/11/2026
+**Status:** aceito
+
+**Contexto.** `express-session` usa memória por padrão (`MemoryStore`), que perde todas as
+sessões quando o processo reinicia e vaza memória em uso prolongado. A demonstração no
+laboratório envolve reiniciar o servidor, trocar de usuário e abrir várias abas.
+
+**Decisão.** Usar `connect-pg-simple`, que grava as sessões na tabela `sessoes` do próprio
+banco da aplicação.
+
+**Alternativas descartadas.** JWT: exigiria decidir revogação, armazenamento no cliente e
+renovação — mais conceitos para defender, sem ganho em um sistema de um único servidor.
+
+**Consequências.** A sessão sobrevive a reinício; a tabela `sessoes` é criada
+automaticamente na primeira execução; a demo fica estável.
+
+---
+
+## ADR-003 — Páginas separadas em vez de SPA
+
+**Data:** 20/11/2026
+**Status:** aceito
+
+**Contexto.** A rubrica exige manipulação de DOM e integração com Fetch API. O sistema tem
+sete fluxos distintos, com públicos diferentes.
+
+**Decisão.** Uma página HTML por fluxo (`login`, `catalogo`, `item`, `meus-emprestimos`,
+`admin`, `painel`, `vitrine`), com JavaScript próprio por página e um módulo compartilhado
+(`public/js/comum.js`) para sessão, mensagens e navegação.
+
+**Alternativas descartadas.** SPA com roteador manual: concentraria todo o estado em um
+único arquivo, dificultaria explicar cada trecho na arguição e não acrescentaria nada em
+termos de requisito atendido.
+
+**Consequências.** Mais arquivos HTML, porém cada um é pequeno, legível e testável
+isoladamente. Navegação por links comuns, sem estado global no cliente.
+
+---
+
+## ADR-004 — Regras de negócio nos serviços, nunca nas rotas
+
+**Data:** 20/11/2026
+**Status:** aceito
+
+**Contexto.** É comum concentrar validação na rota, o que duplica regra quando a mesma
+operação é chamada de dois lugares (API e teste, por exemplo).
+
+**Decisão.** Rotas apenas montam o mapa; controllers traduzem HTTP; services concentram
+regra e lançam `ErroHttp`; repositories executam SQL parametrizado.
+
+**Consequências.** A regra é testável sem HTTP e o middleware de erros converte qualquer
+`ErroHttp` em resposta JSON consistente. O custo é mais arquivos por funcionalidade.
