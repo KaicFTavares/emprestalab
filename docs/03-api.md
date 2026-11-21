@@ -188,6 +188,15 @@ nunca armazenados (D6).
 | PATCH | `/notificacoes/:id/lida` | dono | Marca uma como lida |
 | PATCH | `/notificacoes/lidas` | autenticado | Marca todas como lidas |
 
+Tipos de notificação: `SOLICITACAO` (admin avisa que chegou pedido), `APROVACAO`,
+`RECUSA`, `RETIRADA`, `ATRASO` (criada automaticamente quando o prazo vence),
+`DEVOLUCAO` e `CANCELAMENTO`.
+
+A verificação de atraso roda junto com a listagem das notificações e é
+idempotente: só cria aviso para empréstimos vencidos que ainda não tenham um
+aviso do tipo `ATRASO`, de modo que abrir a página várias vezes não duplica
+mensagens.
+
 ## 8. Vitrine pública
 
 | Método | Rota | Acesso | Descrição |
