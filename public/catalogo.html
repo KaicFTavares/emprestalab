@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catálogo — EmprestaLab</title>
+    <link rel="stylesheet" href="css/estilos.css" />
+  </head>
+  <body>
+    <header id="cabecalho" class="cabecalho"></header>
+
+    <main class="pagina">
+      <div class="container">
+        <div class="linha linha--entre" style="margin-bottom: var(--e-5)">
+          <div>
+            <h1 style="font-size: var(--tamanho-xl)">Catálogo de itens</h1>
+            <p class="texto-suave">
+              O que existe nos laboratórios do ICET e o que está livre agora.
+            </p>
+          </div>
+          <a class="btn btn--contorno" href="meus-emprestimos.html">Meus empréstimos</a>
+        </div>
+
+        <form class="cartao formulario-filtros" id="form-filtros" style="margin-bottom: var(--e-5)">
+          <div class="campo">
+            <label for="busca">Buscar</label>
+            <input type="search" id="busca" name="busca" placeholder="Sensor, multímetro, Arduino…" />
+          </div>
+          <div class="campo">
+            <label for="categoria">Categoria</label>
+            <select id="categoria" name="categoria_id">
+              <option value="">Todas</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="localizacao">Localização</label>
+            <select id="localizacao" name="localizacao">
+              <option value="">Todas</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="disponivel">Disponibilidade</label>
+            <select id="disponivel" name="disponivel">
+              <option value="">Todos</option>
+              <option value="true">Disponíveis agora</option>
+              <option value="false">Indisponíveis agora</option>
+            </select>
+          </div>
+          <div class="campo">
+            <button class="btn btn--secundario" type="submit">Filtrar</button>
+          </div>
+        </form>
+
+        <div id="resumo" class="texto-pequeno texto-suave" style="margin-bottom: var(--e-3)"></div>
+        <div id="lista" class="grade" aria-live="polite"></div>
+        <div class="paginacao" id="paginacao"></div>
+      </div>
+    </main>
+
+    <footer id="rodape"></footer>
+
+    <script src="js/comum.js"></script>
+    <script src="js/catalogo.js"></script>
+  </body>
+</html>

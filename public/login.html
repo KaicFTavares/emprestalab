@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Entrar — EmprestaLab</title>
+    <link rel="stylesheet" href="css/estilos.css" />
+  </head>
+  <body>
+    <header id="cabecalho" class="cabecalho"></header>
+
+    <main class="pagina">
+      <div class="container container--estreito">
+        <div class="cartao">
+          <h1 style="font-size: var(--tamanho-xl)">Entrar no EmprestaLab</h1>
+          <p class="texto-suave">
+            Use seu e-mail para acessar o catálogo, solicitar empréstimos e
+            acompanhar os prazos.
+          </p>
+
+          <!-- Abas: sem JavaScript de biblioteca, o estado é controlado por
+               atributos hidden e por uma classe CSS. -->
+          <div class="linha" style="margin-bottom: var(--e-5)">
+            <button
+              class="btn btn--primario"
+              type="button"
+              id="aba-entrar"
+              aria-selected="true"
+              role="tab"
+            >
+              Entrar
+            </button>
+            <button
+              class="btn btn--contorno"
+              type="button"
+              id="aba-cadastrar"
+              aria-selected="false"
+              role="tab"
+            >
+              Criar conta
+            </button>
+          </div>
+
+          <div id="area-erro" hidden></div>
+
+          <!-- Formulário de entrada -->
+          <form id="form-login" novalidate>
+            <div class="campo">
+              <label for="login-email">E-mail</label>
+              <input type="email" id="login-email" name="email" autocomplete="email" required />
+              <span class="campo__erro" id="erro-login-email" hidden></span>
+            </div>
+            <div class="campo">
+              <label for="login-senha">Senha</label>
+              <input type="password" id="login-senha" name="senha" autocomplete="current-password" required />
+              <span class="campo__erro" id="erro-login-senha" hidden></span>
+            </div>
+            <button class="btn btn--primario btn--bloco" type="submit" id="botao-login">
+              Entrar
+            </button>
+          </form>
+
+          <!-- Formulário de cadastro -->
+          <form id="form-cadastro" novalidate hidden>
+            <div class="campo">
+              <label for="cad-nome">Nome completo</label>
+              <input type="text" id="cad-nome" name="nome" autocomplete="name" required />
+              <span class="campo__erro" id="erro-cad-nome" hidden></span>
+            </div>
+            <div class="campo">
+              <label for="cad-email">E-mail</label>
+              <input type="email" id="cad-email" name="email" autocomplete="email" required />
+              <span class="campo__erro" id="erro-cad-email" hidden></span>
+            </div>
+            <div class="campo">
+              <label for="cad-senha">Senha</label>
+              <input type="password" id="cad-senha" name="senha" autocomplete="new-password" required />
+              <span class="campo__ajuda">
+                Mínimo de 8 caracteres, com pelo menos uma letra e um número.
+              </span>
+              <span class="campo__erro" id="erro-cad-senha" hidden></span>
+            </div>
+            <button class="btn btn--primario btn--bloco" type="submit" id="botao-cadastro">
+              Criar conta
+            </button>
+          </form>
+        </div>
+
+        <div class="cartao cartao--compacto" style="margin-top: var(--e-4)">
+          <h2 style="font-size: var(--tamanho-md)">Contas de demonstração</h2>
+          <p class="texto-pequeno texto-suave">
+            <strong>Administrador:</strong> admin@emprestalab.test · Admin@2026<br />
+            <strong>Aluno:</strong> ana@emprestalab.test · Aluno@2026
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <footer id="rodape"></footer>
+
+    <script src="js/comum.js"></script>
+    <script src="js/login.js"></script>
+  </body>
+</html>

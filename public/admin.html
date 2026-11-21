@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Administração — EmprestaLab</title>
+    <link rel="stylesheet" href="css/estilos.css" />
+  </head>
+  <body>
+    <header id="cabecalho" class="cabecalho"></header>
+
+    <main class="pagina">
+      <div class="container">
+        <h1 style="font-size: var(--tamanho-xl)">Administração</h1>
+        <p class="texto-suave">
+          Fila de solicitações, cadastro de itens e categorias do laboratório.
+        </p>
+
+        <!-- Abas -->
+        <div class="linha" style="margin-bottom: var(--e-5)">
+          <button class="btn btn--primario" type="button" id="aba-fila" aria-selected="true">
+            Fila de solicitações
+          </button>
+          <button class="btn btn--contorno" type="button" id="aba-itens" aria-selected="false">
+            Itens
+          </button>
+          <button class="btn btn--contorno" type="button" id="aba-categorias" aria-selected="false">
+            Categorias
+          </button>
+        </div>
+
+        <div id="area-erro"></div>
+
+        <!-- Fila de solicitações -->
+        <section id="painel-fila">
+          <div class="cartao" style="margin-bottom: var(--e-4)">
+            <div class="linha linha--entre">
+              <div class="campo" style="margin: 0; min-width: 220px">
+                <label for="filtro-status">Filtrar por status</label>
+                <select id="filtro-status">
+                  <option value="">Todos</option>
+                  <option value="SOLICITADO">Solicitados</option>
+                  <option value="APROVADO">Aprovados (aguardando retirada)</option>
+                  <option value="RETIRADO">Retirados (em uso)</option>
+                  <option value="DEVOLVIDO">Devolvidos</option>
+                  <option value="RECUSADO">Recusados</option>
+                  <option value="CANCELADO">Cancelados</option>
+                </select>
+              </div>
+              <button class="btn btn--secundario" type="button" id="botao-atualizar-fila">
+                Atualizar
+              </button>
+            </div>
+          </div>
+
+          <div class="tabela-envolucro">
+            <table class="tabela" id="tabela-fila">
+              <thead>
+                <tr>
+                  <th>Aluno</th>
+                  <th>Item</th>
+                  <th>Retirada</th>
+                  <th>Devolução</th>
+                  <th>Status</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Itens -->
+        <section id="painel-itens" hidden>
+          <div class="linha linha--entre" style="margin-bottom: var(--e-4)">
+            <p class="texto-suave" style="margin: 0">
+              Cadastre os componentes e equipamentos disponíveis no laboratório.
+            </p>
+            <button class="btn btn--primario" type="button" id="botao-novo-item">
+              Novo item
+            </button>
+          </div>
+
+          <div class="tabela-envolucro">
+            <table class="tabela" id="tabela-itens">
+              <thead>
+                <tr>
+                  <th>Nome</th>
+                  <th>Categoria</th>
+                  <th>Localização</th>
+                  <th>Qtd.</th>
+                  <th>Disponíveis</th>
+                  <th>Estado</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Categorias -->
+        <section id="painel-categorias" hidden>
+          <div class="linha linha--entre" style="margin-bottom: var(--e-4)">
+            <p class="texto-suave" style="margin: 0">
+              As categorias organizam o catálogo e alimentam os filtros.
+            </p>
+            <button class="btn btn--primario" type="button" id="botao-nova-categoria">
+              Nova categoria
+            </button>
+          </div>
+
+          <div class="tabela-envolucro">
+            <table class="tabela" id="tabela-categorias">
+              <thead>
+                <tr>
+                  <th>Nome</th>
+                  <th>Descrição</th>
+                  <th>Itens</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Diálogo reutilizado para os formulários -->
+    <div class="dialogo-fundo" id="dialogo-fundo" hidden>
+      <div class="dialogo" role="dialog" aria-modal="true" aria-labelledby="dialogo-titulo">
+        <div class="dialogo__cabecalho">
+          <h2 id="dialogo-titulo" style="font-size: var(--tamanho-lg)">Formulário</h2>
+          <button class="dialogo__fechar" type="button" id="dialogo-fechar" aria-label="Fechar">
+            ×
+          </button>
+        </div>
+        <div id="dialogo-conteudo"></div>
+      </div>
+    </div>
+
+    <footer id="rodape"></footer>
+
+    <script src="js/comum.js"></script>
+    <script src="js/admin.js"></script>
+  </body>
+</html>

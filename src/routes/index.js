@@ -4,6 +4,8 @@ const rotasCategorias = require('./categorias.rotas');
 const rotasItens = require('./itens.rotas');
 const rotasEmprestimos = require('./emprestimos.rotas');
 const rotasNotificacoes = require('./notificacoes.rotas');
+const rotasPublico = require('./publico.rotas');
+const rotasPainel = require('./painel.rotas');
 
 /**
  * Ponto único de montagem das rotas da API.
@@ -25,7 +27,7 @@ rotas.use('/categorias', rotasCategorias);
 rotas.use('/itens', rotasItens);
 rotas.use('/emprestimos', rotasEmprestimos);
 rotas.use('/notificacoes', rotasNotificacoes);
-
-// Próximos blocos: /painel e /publico.
+rotas.use('/publico', rotasPublico);
+rotas.use('/painel', rotasPainel);
 
 module.exports = rotas;

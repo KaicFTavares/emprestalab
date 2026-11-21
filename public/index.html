@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EmprestaLab — ICET/UFAM</title>
+    <meta
+      name="description"
+      content="Sistema de gestão de empréstimos de componentes e equipamentos de laboratório do ICET/UFAM."
+    />
+    <link rel="stylesheet" href="css/estilos.css" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%2300a551%22/><text x=%2250%22 y=%2268%22 font-size=%2258%22 font-family=%22Arial%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%23231f20%22>EL</text></svg>" />
+  </head>
+  <body>
+    <header id="cabecalho" class="cabecalho"></header>
+
+    <main class="pagina">
+      <!-- Capa -->
+      <section class="vitrine-capa">
+        <div class="container">
+          <h1>EmprestaLab</h1>
+          <p>
+            O que existe no laboratório, onde está e quando fica disponível.
+            O EmprestaLab registra os componentes e equipamentos de empréstimo do
+            ICET para que ninguém perca tempo procurando uma peça que já está
+            no campus — ou compre de novo o que poderia apenas pegar emprestado.
+          </p>
+          <div class="linha">
+            <a class="btn btn--primario" href="login.html">Entrar ou criar conta</a>
+            <a class="btn btn--contorno" href="#catalogo" style="color:#fff;border-color:#fff">
+              Ver o catálogo
+            </a>
+          </div>
+
+          <div class="vitrine-destaques" id="destaques">
+            <div class="destaque"><strong>—</strong><span>itens cadastrados</span></div>
+            <div class="destaque"><strong>—</strong><span>categorias</span></div>
+            <div class="destaque"><strong>—</strong><span>itens disponíveis agora</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Catálogo público -->
+      <section class="container" id="catalogo" style="margin-top: var(--e-7)">
+        <div class="linha linha--entre" style="margin-bottom: var(--e-4)">
+          <div>
+            <h2>Catálogo público</h2>
+            <p class="texto-suave">
+              Consulta aberta de tudo o que está disponível. Para solicitar
+              empréstimo, entre com sua conta.
+            </p>
+          </div>
+        </div>
+
+        <form class="cartao formulario-filtros" id="form-filtros-vitrine" style="margin-bottom: var(--e-5)">
+          <div class="campo">
+            <label for="v-busca">Buscar</label>
+            <input type="search" id="v-busca" name="busca" placeholder="Sensor, multímetro, Arduino…" />
+          </div>
+          <div class="campo">
+            <label for="v-categoria">Categoria</label>
+            <select id="v-categoria" name="categoria">
+              <option value="">Todas</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="v-localizacao">Localização</label>
+            <input type="text" id="v-localizacao" name="localizacao" placeholder="Lab. de Robótica" />
+          </div>
+          <div class="campo">
+            <button class="btn btn--secundario" type="submit">Filtrar</button>
+          </div>
+        </form>
+
+        <div id="lista-vitrine" class="grade" aria-live="polite"></div>
+
+        <div class="paginacao" id="paginacao-vitrine"></div>
+      </section>
+    </main>
+
+    <footer id="rodape"></footer>
+
+    <script src="js/comum.js"></script>
+    <script src="js/vitrine.js"></script>
+  </body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meus empréstimos — EmprestaLab</title>
+    <link rel="stylesheet" href="css/estilos.css" />
+  </head>
+  <body>
+    <header id="cabecalho" class="cabecalho"></header>
+
+    <main class="pagina">
+      <div class="container">
+        <div class="linha linha--entre" style="margin-bottom: var(--e-5)">
+          <div>
+            <h1 style="font-size: var(--tamanho-xl)">Meus empréstimos</h1>
+            <p class="texto-suave">
+              Situação de cada pedido, prazo de devolução e histórico.
+            </p>
+          </div>
+          <a class="btn btn--primario" href="catalogo.html">Novo pedido</a>
+        </div>
+
+        <div id="area-erro"></div>
+
+        <section class="cartao" style="margin-bottom: var(--e-4)">
+          <h2 style="font-size: var(--tamanho-md)">Em andamento</h2>
+          <div id="lista-ativos" class="pilha"></div>
+        </section>
+
+        <section class="cartao">
+          <h2 style="font-size: var(--tamanho-md)">Histórico</h2>
+          <div id="lista-historico" class="pilha"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer id="rodape"></footer>
+
+    <script src="js/comum.js"></script>
+    <script src="js/meus-emprestimos.js"></script>
+  </body>
+</html>

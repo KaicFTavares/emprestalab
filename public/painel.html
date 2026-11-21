@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Painel — EmprestaLab</title>
+    <link rel="stylesheet" href="css/estilos.css" />
+  </head>
+  <body>
+    <header id="cabecalho" class="cabecalho"></header>
+
+    <main class="pagina">
+      <div class="container">
+        <div class="linha linha--entre" style="margin-bottom: var(--e-5)">
+          <div>
+            <h1 style="font-size: var(--tamanho-xl)">Painel do laboratório</h1>
+            <p class="texto-suave">
+              Indicadores de uso, devoluções e atrasos do ICET.
+            </p>
+          </div>
+          <button class="btn btn--contorno" type="button" id="botao-atualizar">Atualizar</button>
+        </div>
+
+        <div id="area-erro"></div>
+
+        <section class="indicadores" id="indicadores" style="margin-bottom: var(--e-6)"></section>
+
+        <div class="grade--duas">
+          <section class="cartao">
+            <h2 style="font-size: var(--tamanho-lg)">Itens mais utilizados</h2>
+            <div class="barras" id="mais-usados"></div>
+          </section>
+
+          <section class="cartao">
+            <h2 style="font-size: var(--tamanho-lg)">Empréstimos por localização</h2>
+            <div class="barras" id="por-localizacao"></div>
+          </section>
+        </div>
+
+        <section class="cartao" style="margin-top: var(--e-5)">
+          <h2 style="font-size: var(--tamanho-lg)">Empréstimos em atraso</h2>
+          <div class="tabela-envolucro">
+            <table class="tabela" id="tabela-atrasados">
+              <thead>
+                <tr>
+                  <th>Aluno</th>
+                  <th>Contato</th>
+                  <th>Item</th>
+                  <th>Localização</th>
+                  <th>Devolução prevista</th>
+                  <th>Dias de atraso</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer id="rodape"></footer>
+
+    <script src="js/comum.js"></script>
+    <script src="js/painel.js"></script>
+  </body>
+</html>

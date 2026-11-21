@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Item — EmprestaLab</title>
+    <link rel="stylesheet" href="css/estilos.css" />
+  </head>
+  <body>
+    <header id="cabecalho" class="cabecalho"></header>
+
+    <main class="pagina">
+      <div class="container">
+        <a href="catalogo.html" class="texto-pequeno">← Voltar ao catálogo</a>
+
+        <div class="grade--duas" style="margin-top: var(--e-3)">
+          <!-- Coluna principal: detalhes e linha do tempo -->
+          <div class="pilha">
+            <article class="cartao" id="detalhe">
+              <p class="texto-suave">Carregando…</p>
+            </article>
+
+            <section class="cartao">
+              <h2 style="font-size: var(--tamanho-lg)">Linha do tempo de disponibilidade</h2>
+              <p class="texto-pequeno texto-suave">
+                Períodos já reservados por outros usuários. As barras verde e
+                azul são as datas que ainda estão livres para você.
+              </p>
+              <div id="linha-tempo"></div>
+            </section>
+          </div>
+
+          <!-- Coluna lateral: solicitação e etiqueta -->
+          <div class="pilha">
+            <section class="cartao cartao--destaque" id="area-solicitacao">
+              <h2 style="font-size: var(--tamanho-lg)">Solicitar empréstimo</h2>
+              <p class="texto-pequeno texto-suave">
+                O prazo padrão é de <strong>7 dias</strong> a partir da data de
+                retirada.
+              </p>
+
+              <div id="area-erro-solicitacao"></div>
+
+              <form id="form-solicitacao">
+                <div class="campo">
+                  <label for="data-retirada">Data da retirada</label>
+                  <input type="date" id="data-retirada" name="data_inicio_prevista" required />
+                  <span class="campo__ajuda" id="ajuda-disponibilidade">
+                    Escolha a data para ver a disponibilidade do período.
+                  </span>
+                </div>
+
+                <button class="btn btn--primario btn--bloco" type="submit" id="botao-solicitar">
+                  Enviar solicitação
+                </button>
+              </form>
+            </section>
+
+            <section class="cartao" id="area-qr" hidden>
+              <h2 style="font-size: var(--tamanho-lg)">Etiqueta com QR code</h2>
+              <p class="texto-pequeno texto-suave">
+                Aponte a câmera do celular para abrir a página deste item.
+              </p>
+              <img
+                id="imagem-qr"
+                alt="QR code do item"
+                width="220"
+                height="220"
+                style="border: 1px solid var(--cor-borda); border-radius: var(--raio); padding: var(--e-2)"
+              />
+              <div style="margin-top: var(--e-3)">
+                <button class="btn btn--contorno btn--pequeno btn--bloco" type="button" onclick="window.print()">
+                  Imprimir etiqueta
+                </button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer id="rodape"></footer>
+
+    <script src="js/comum.js"></script>
+    <script src="js/item.js"></script>
+  </body>
+</html>
