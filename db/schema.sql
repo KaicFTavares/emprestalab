@@ -57,20 +57,26 @@ CREATE TABLE IF NOT EXISTS itens (
 -- emprestimos: registro central do domínio.
 --
 -- Colunas de data:
+--   data_solicitacao      dia em que o aluno pediu o item
 --   data_inicio_prevista  dia combinado para a retirada (informado pelo aluno)
 --   data_retirada         dia em que a retirada aconteceu de fato (NULL antes)
 --   data_prevista         devolução prevista = data_inicio_prevista + 7 dias (RN05)
 --   data_devolucao        dia em que o item voltou (NULL enquanto fora)
 --
+-- As datas são DATE (sem hora e sem fuso): o que importa no domínio é o dia,
+-- não o instante. O fuso do servidor é fixado em America/Manaus pelo
+-- scripts/init-db.js, para que CURRENT_DATE seja o dia do ICET.
+--
 -- O atraso NÃO é uma coluna: é calculado por comparação com CURRENT_DATE,
 -- porque é um dado derivado (decisão D6, ver docs/02-requisitos.md).
+-- A quantidade de itens em circulação também não é coluna: é calculada.
 -- ---------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS emprestimos (
   id                    SERIAL PRIMARY KEY,
   usuario_id            INTEGER NOT NULL REFERENCES usuarios (id) ON DELETE RESTRICT,
   item_id               INTEGER NOT NULL REFERENCES itens (id) ON DELETE RESTRICT,
   aprovador_id          INTEGER REFERENCES usuarios (id) ON DELETE SET NULL,
-  data_solicitacao      TIMESTAMPTZ NOT NULL DEFAULT now(),
+  data_solicitacao      DATE NOT NULL DEFAULT CURRENT_DATE,
   data_inicio_prevista  DATE NOT NULL,
   data_retirada         DATE,
   data_prevista         DATE NOT NULL,
@@ -87,7 +93,7 @@ CREATE TABLE IF NOT EXISTS emprestimos (
   ),
   CONSTRAINT emprestimos_prazo_positivo CHECK (data_prevista > data_inicio_prevista),
   CONSTRAINT emprestimos_retirada_coerente CHECK (
-    data_retirada IS NULL OR data_retirada >= data_inicio_prevista
+    data_retirada IS NULL OR data_retirada >= data_solicitacao
   ),
   CONSTRAINT emprestimos_devolucao_coerente CHECK (
     data_devolucao IS NULL OR (data_retirada IS NOT NULL AND data_devolucao >= data_retirada)
@@ -108,7 +114,7 @@ CREATE TABLE IF NOT EXISTS notificacoes (
   criado_em    TIMESTAMPTZ NOT NULL DEFAULT now(),
 
   CONSTRAINT notificacoes_tipo_valido CHECK (
-    tipo IN ('SOLICITACAO', 'APROVACAO', 'RECUSA', 'ATRASO', 'DEVOLUCAO', 'CANCELAMENTO')
+    tipo IN ('SOLICITACAO', 'APROVACAO', 'RECUSA', 'RETIRADA', 'ATRASO', 'DEVOLUCAO', 'CANCELAMENTO')
   )
 );
 
@@ -137,6 +143,7 @@ CREATE VIEW vw_emprestimos AS
 SELECT
   e.id,
   e.status,
+  e.data_solicitacao::text    AS data_solicitacao,
   e.data_inicio_prevista::text AS data_inicio_prevista,
   e.data_retirada::text       AS data_retirada,
   e.data_prevista::text        AS data_prevista,
