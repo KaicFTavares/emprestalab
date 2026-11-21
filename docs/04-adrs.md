@@ -88,3 +88,40 @@ regra e lançam `ErroHttp`; repositories executam SQL parametrizado.
 
 **Consequências.** A regra é testável sem HTTP e o middleware de erros converte qualquer
 `ErroHttp` em resposta JSON consistente. O custo é mais arquivos por funcionalidade.
+
+---
+
+## ADR-005 — Fuso horário fixo no fuso do ICET
+
+**Data:** 21/11/2026
+**Status:** aceito
+
+**Contexto.** O sistema usa datas como "hoje" para decidir três coisas: quando um
+empréstimo entra em atraso, qual é a próxima data livre de um item e se a data de
+retirada informada pelo aluno ainda é válida. Essas comparações dependem do dia
+corrente, e o dia corrente depende do fuso horário do processo Node e do servidor
+PostgreSQL.
+
+**Decisão.** Fixar `America/Manaus` nos dois lados:
+
+- `src/config/ambiente.js` define `process.env.TZ = 'America/Manaus'` antes de qualquer
+  uso de `Date`;
+- `scripts/init-db.js` executa `ALTER DATABASE emprestalab SET timezone TO 'America/Manaus'`,
+  que vale para todas as conexões futuras do banco.
+
+**Alternativas descartadas.**
+
+1. *Deixar o fuso do sistema operacional.* Funciona na máquina de desenvolvimento, mas o
+   comportamento muda se o sistema for instalado em um servidor configurado em UTC.
+   A demonstração de 21/11 às 23:30 mostra a diferença: em UTC o servidor acharia que
+   era 22/11 e iniciaria um atraso no dia errado.
+2. *Trabalhar sempre em UTC e converter na apresentação.* Exige deslocamento manual em
+   todas as consultas e aumenta a chance de erro em uma regra de negócio.
+
+**Observação sobre o nome.** A base de fusos horários oficiais (IANA) não tem uma entrada
+por cidade: `America/Manaus` representa o fuso do Amazonas (UTC−4, sem horário de verão
+desde 2019), que é exatamente o mesmo de Itacoatiara. Não existe — nem precisaria existir —
+um `America/Itacoatiara`.
+
+**Consequências.** O comportamento do sistema é o mesmo na máquina de desenvolvimento, no
+laboratório e em um servidor na nuvem. Nenhuma data de negócio depende do fuso da máquina.

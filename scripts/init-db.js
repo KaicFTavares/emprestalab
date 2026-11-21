@@ -62,6 +62,12 @@ async function principal() {
   try {
     await aplicar('schema.sql', cliente);
     await aplicar('seed.sql', cliente);
+
+    // Fuso fixo no próprio banco: o CURRENT_DATE usado nas regras de negócio
+    // passa a devolver o dia do ICET, independentemente da máquina que hospeda
+    // o PostgreSQL. Vale para as próximas conexões, inclusive as da aplicação.
+    await cliente.query(`ALTER DATABASE "${nomeBanco}" SET timezone TO 'America/Manaus'`);
+    console.log('  fuso horário do banco definido como America/Manaus.');
   } finally {
     await cliente.end();
   }
