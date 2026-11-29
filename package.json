@@ -13,6 +13,7 @@
     "dev": "node --watch src/server.js",
     "db:init": "node scripts/init-db.js",
     "db:reset": "node scripts/init-db.js --reset",
+    "db:recriar": "node scripts/init-db.js --recriar",
     "db:test:init": "node scripts/init-test-db.js",
     "test": "node --test --test-concurrency=1 --test-reporter=spec tests/*.test.js",
     "benchmark": "node tools/benchmark.mjs",

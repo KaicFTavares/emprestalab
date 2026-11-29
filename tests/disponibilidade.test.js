@@ -16,7 +16,7 @@ before(prepararBanco);
 after(descartarBanco);
 
 test('CT-04 — RN04: intervalos que apenas se encostam não consomem a mesma unidade', async () => {
-  const admin = await entrar('admin@emprestalab.test', 'Admin@2026');
+  const admin = await entrar('52948371619', 'Admin@2026');
   const item = await criarItem(admin, { quantidadeTotal: 1, nome: 'Item de intervalo semiaberto' });
   const inicio = somarDias(hojeISO(), 1);
 
@@ -48,7 +48,7 @@ test('CT-04 — RN04: intervalos que apenas se encostam não consomem a mesma un
 });
 
 test('CT-05 — RN04: a consulta de disponibilidade informa a próxima data livre', async () => {
-  const admin = await entrar('admin@emprestalab.test', 'Admin@2026');
+  const admin = await entrar('52948371619', 'Admin@2026');
   const item = await criarItem(admin, { quantidadeTotal: 1, nome: 'Item sem unidade livre' });
   const inicio = somarDias(hojeISO(), 1);
 
@@ -73,7 +73,7 @@ test('CT-05 — RN04: a consulta de disponibilidade informa a próxima data livr
 });
 
 test('CT-06 — RN04: a aprovação revalida a disponibilidade no momento da decisão', async () => {
-  const admin = await entrar('admin@emprestalab.test', 'Admin@2026');
+  const admin = await entrar('52948371619', 'Admin@2026');
   const item = await criarItem(admin, { quantidadeTotal: 1, nome: 'Item de aprovação concorrente' });
   const inicio = somarDias(hojeISO(), 1);
 

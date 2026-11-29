@@ -50,12 +50,12 @@ O campo `detalhe` só aparece quando há informação estruturada útil, como os
 
 | Método | Rota | Acesso | Corpo | Resposta |
 |---|---|---|---|---|
-| POST | `/auth/cadastro` | público | `{ nome, email, senha }` | 201 `{dados:{usuario}}` + cookie |
-| POST | `/auth/login` | público | `{ email, senha }` | 200 `{dados:{usuario}}` + cookie |
+| POST | `/auth/cadastro` | público | `{ nome, cpf, senha }` | 201 `{dados:{usuario}}` + cookie |
+| POST | `/auth/login` | público | `{ cpf, senha }` | 200 `{dados:{usuario}}` + cookie |
 | POST | `/auth/logout` | autenticado | — | 204 |
 | GET | `/auth/eu` | autenticado | — | 200 `{dados:{usuario}}` |
 
-O cadastro cria um usuário com perfil `ALUNO` e já abre a sessão. O perfil administrativo é criado pelo `seed.sql`. A senha exige ao menos oito caracteres, uma letra e um número; o armazenamento usa bcrypt com custo 10. O e-mail é normalizado para minúsculas e deve ser único.
+O cadastro cria um usuário com perfil `ALUNO` e já abre a sessão. O perfil administrativo é criado pelo `seed.sql`. A senha exige ao menos oito caracteres, uma letra e um número; o armazenamento usa bcrypt com custo 10. O identificador de acesso é o **CPF**, como no RU Digital: ele é guardado só com os 11 dígitos (pontos e traço são removidos), tem o dígito verificador conferido pelo algoritmo módulo 11 antes de chegar ao banco e deve ser único.
 
 Exemplo do usuário retornado:
 
@@ -65,7 +65,7 @@ Exemplo do usuário retornado:
     "usuario": {
       "id": 1,
       "nome": "Antônio Alberto",
-      "email": "admin@emprestalab.test",
+      "cpf": "52948371619",
       "perfil": "ADMIN"
     }
   }
@@ -308,7 +308,7 @@ Exemplo abreviado:
       {
         "id": 5,
         "usuario_nome": "Carlos Eduardo Lima",
-        "usuario_email": "carlos@emprestalab.test",
+        "usuario_cpf": "73615948246",
         "item_nome": "Multímetro digital",
         "localizacao": "Lab. de Eletrônica",
         "data_prevista": "2026-11-16",
@@ -358,7 +358,7 @@ A listagem verifica atrasos antes de consultar as notificações. A criação do
 | GET | `/publico/itens` | público | `busca`, `categoria`, `localizacao`, `pagina`, `por_pagina` | Lista o catálogo sem login |
 | GET | `/publico/categorias` | público | — | Categorias e quantidade de itens ativos |
 
-O item público contém somente `id`, `nome`, `descricao`, `categoria`, `localizacao`, `quantidade_total` e `disponiveis_agora`. Não são expostos nomes de alunos, e-mails, datas de empréstimo ou histórico. A minimização segue o princípio da necessidade, previsto no art. 6º, III, da LGPD.
+O item público contém somente `id`, `nome`, `descricao`, `categoria`, `localizacao`, `quantidade_total` e `disponiveis_agora`. Não são expostos nomes de alunos, CPFs, datas de empréstimo ou histórico. A minimização segue o princípio da necessidade, previsto no art. 6º, III, da LGPD.
 
 ## 9. Mapa de páginas do front-end
 
@@ -380,7 +380,7 @@ As páginas HTML não contêm regra de negócio nem autorização. Toda decisão
 # Login do administrador (o cookie é salvo em /tmp/emprestalab.cookies)
 curl -c /tmp/emprestalab.cookies \
   -H 'Content-Type: application/json' \
-  -d '{"email":"admin@emprestalab.test","senha":"Admin@2026"}' \
+  -d '{"cpf":"529.483.716-19","senha":"Admin@2026"}' \
   http://localhost:3000/api/auth/login
 
 # Catálogo autenticado

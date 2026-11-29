@@ -63,14 +63,30 @@ function trocarAba(aba) {
   limparErros($('#form-cadastro'));
 }
 
+/** Aplica a máscara ___.___.___-__ enquanto a pessoa digita. */
+function mascararCampoCpf(entrada) {
+  entrada.addEventListener('input', () => {
+    const digitos = entrada.value.replace(/\D/g, '').slice(0, 11);
+    let formatado = digitos;
+    if (digitos.length > 9) {
+      formatado = `${digitos.slice(0, 3)}.${digitos.slice(3, 6)}.${digitos.slice(6, 9)}-${digitos.slice(9)}`;
+    } else if (digitos.length > 6) {
+      formatado = `${digitos.slice(0, 3)}.${digitos.slice(3, 6)}.${digitos.slice(6)}`;
+    } else if (digitos.length > 3) {
+      formatado = `${digitos.slice(0, 3)}.${digitos.slice(3)}`;
+    }
+    entrada.value = formatado;
+  });
+}
+
 /** Validação simples no cliente: o servidor sempre valida de novo. */
 function validarLogin() {
   let valido = true;
-  const email = $('#login-email');
+  const cpf = $('#login-cpf');
   const senha = $('#login-senha');
 
-  if (!email.value.trim() || !email.value.includes('@')) {
-    marcarErro(email, 'Informe um e-mail válido.');
+  if (!validarCpf(cpf.value)) {
+    marcarErro(cpf, 'Informe um CPF válido.');
     valido = false;
   }
   if (senha.value.length < 8) {
@@ -83,15 +99,15 @@ function validarLogin() {
 function validarCadastro() {
   let valido = true;
   const nome = $('#cad-nome');
-  const email = $('#cad-email');
+  const cpf = $('#cad-cpf');
   const senha = $('#cad-senha');
 
   if (nome.value.trim().length < 3) {
     marcarErro(nome, 'Informe seu nome completo.');
     valido = false;
   }
-  if (!email.value.trim() || !email.value.includes('@')) {
-    marcarErro(email, 'Informe um e-mail válido.');
+  if (!validarCpf(cpf.value)) {
+    marcarErro(cpf, 'Confira o CPF: o dígito verificador não confere.');
     valido = false;
   }
   if (senha.value.length < 8 || !/[A-Za-z]/.test(senha.value) || !/\d/.test(senha.value)) {
@@ -114,6 +130,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   $('#aba-entrar').addEventListener('click', () => trocarAba('entrar'));
   $('#aba-cadastrar').addEventListener('click', () => trocarAba('cadastrar'));
+  mascararCampoCpf($('#login-cpf'));
+  mascararCampoCpf($('#cad-cpf'));
 
   $('#form-login').addEventListener('submit', async (evento) => {
     evento.preventDefault();
@@ -126,7 +144,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     try {
       await api.criar('/auth/login', {
-        email: $('#login-email').value.trim(),
+        cpf: $('#login-cpf').value,
         senha: $('#login-senha').value,
       });
       window.location.href = destinoAposLogin();
@@ -149,7 +167,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     try {
       await api.criar('/auth/cadastro', {
         nome: $('#cad-nome').value.trim(),
-        email: $('#cad-email').value.trim(),
+        cpf: $('#cad-cpf').value,
         senha: $('#cad-senha').value,
       });
       window.location.href = destinoAposLogin();

@@ -14,13 +14,15 @@
 -- Usuários de demonstração.
 -- Senhas: Admin@2026 (administrador) e Aluno@2026 (alunos).
 -- O que está gravado é apenas o hash bcrypt, nunca a senha (RN02).
+-- Os CPFs abaixo são fictícios: foram gerados só para a demonstração e não
+-- pertencem a nenhuma pessoa real.
 -- ---------------------------------------------------------------------------
-INSERT INTO usuarios (nome, email, senha_hash, perfil) VALUES
-  ('Antônio Alberto', 'admin@emprestalab.test', '$2b$10$clkCPGySubhzfM0Am8tkkelZGDQEDf/Wj5HSE7YAgqM3ZhGLDiHVO', 'ADMIN'),
-  ('Ana Beatriz Souza', 'ana@emprestalab.test', '$2b$10$vP3VmsZIyoglu668J6SHTur18TNzGEboLKjRXTVMOAWUhEQOkhgcy', 'ALUNO'),
-  ('Carlos Eduardo Lima', 'carlos@emprestalab.test', '$2b$10$vP3VmsZIyoglu668J6SHTur18TNzGEboLKjRXTVMOAWUhEQOkhgcy', 'ALUNO'),
-  ('Beatriz Nascimento', 'beatriz@emprestalab.test', '$2b$10$vP3VmsZIyoglu668J6SHTur18TNzGEboLKjRXTVMOAWUhEQOkhgcy', 'ALUNO')
-ON CONFLICT (email) DO NOTHING;
+INSERT INTO usuarios (nome, cpf, senha_hash, perfil) VALUES
+  ('Antônio Alberto', '52948371619', '$2b$10$clkCPGySubhzfM0Am8tkkelZGDQEDf/Wj5HSE7YAgqM3ZhGLDiHVO', 'ADMIN'),
+  ('Ana Beatriz Souza', '18472639509', '$2b$10$vP3VmsZIyoglu668J6SHTur18TNzGEboLKjRXTVMOAWUhEQOkhgcy', 'ALUNO'),
+  ('Carlos Eduardo Lima', '73615948246', '$2b$10$vP3VmsZIyoglu668J6SHTur18TNzGEboLKjRXTVMOAWUhEQOkhgcy', 'ALUNO'),
+  ('Beatriz Nascimento', '90527461334', '$2b$10$vP3VmsZIyoglu668J6SHTur18TNzGEboLKjRXTVMOAWUhEQOkhgcy', 'ALUNO')
+ON CONFLICT (cpf) DO NOTHING;
 
 -- ---------------------------------------------------------------------------
 -- Categorias
@@ -98,10 +100,10 @@ BEGIN
     RETURN;
   END IF;
 
-  SELECT id INTO v_admin   FROM usuarios WHERE email = 'admin@emprestalab.test';
-  SELECT id INTO v_ana     FROM usuarios WHERE email = 'ana@emprestalab.test';
-  SELECT id INTO v_carlos  FROM usuarios WHERE email = 'carlos@emprestalab.test';
-  SELECT id INTO v_beatriz FROM usuarios WHERE email = 'beatriz@emprestalab.test';
+  SELECT id INTO v_admin   FROM usuarios WHERE cpf = '52948371619';
+  SELECT id INTO v_ana     FROM usuarios WHERE cpf = '18472639509';
+  SELECT id INTO v_carlos  FROM usuarios WHERE cpf = '73615948246';
+  SELECT id INTO v_beatriz FROM usuarios WHERE cpf = '90527461334';
 
   -- 1) Ana: ESP32 retirado, dentro do prazo (devolve daqui a 2 dias)
   SELECT id INTO v_item FROM itens WHERE nome = 'ESP32 DevKit v1';

@@ -91,7 +91,7 @@ emprestalab/
 │   ├── utils/                     validação, erros e paginação
 │   ├── app.js                     montagem do Express
 │   └── server.js                  inicialização e encerramento ordenado
-├── tests/                         22 testes de integração
+├── tests/                         24 testes de integração
 └── tools/
     ├── benchmark.mjs              medição do RNF01
     ├── benchmark-relatorio.mjs    geração do relatório de benchmark
@@ -173,11 +173,11 @@ Acesse <http://localhost:3000>.
 
 ## Contas de demonstração
 
-| Perfil | E-mail | Senha |
+| Perfil | CPF | Senha |
 |---|---|---|
-| Administrador | `admin@emprestalab.test` | `Admin@2026` |
-| Aluno | `ana@emprestalab.test` | `Aluno@2026` |
-| Aluno | `carlos@emprestalab.test` | `Aluno@2026` |
+| Administrador | `529.483.716-19` | `Admin@2026` |
+| Aluno | `184.726.395-09` | `Aluno@2026` |
+| Aluno | `736.159.482-46` | `Aluno@2026` |
 
 O seed inclui item sem unidades, solicitação pendente, empréstimo em uso, empréstimo atrasado e histórico de devolução.
 
@@ -189,7 +189,7 @@ O seed inclui item sem unidades, solicitação pendente, empréstimo em uso, emp
 npm test
 ```
 
-Resultado da última execução: **22 testes, 22 aprovados, 0 falhas**.
+Resultado da última execução: **24 testes, 24 aprovados, 0 falhas**.
 
 A suíte cria um banco temporário `emprestalab_test_<pid>` e o remove ao final. Ela nunca opera no banco `emprestalab`: o nome é validado e uma guarda consulta `current_database()` antes de qualquer `TRUNCATE`.
 
@@ -253,7 +253,7 @@ Exemplo:
 ```bash
 curl -c /tmp/emprestalab.cookies \
   -H 'Content-Type: application/json' \
-  -d '{"email":"admin@emprestalab.test","senha":"Admin@2026"}' \
+  -d '{"cpf":"529.483.716-19","senha":"Admin@2026"}' \
   http://localhost:3000/api/auth/login
 
 curl -b /tmp/emprestalab.cookies \

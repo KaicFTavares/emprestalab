@@ -14,13 +14,15 @@ Comando de execução:
 npm test
 ```
 
-**Resultado da última execução:** 22 testes, 22 aprovados, 0 falhas, 0 ignorados.
+**Resultado da última execução:** 24 testes, 24 aprovados, 0 falhas, 0 ignorados.
 
 ## 2. Testes automatizados
 
 | ID | Regra/Requisito | Cenário verificável | Resultado |
 |---|---|---|---|
-| CT-01 | RN01, RF01 | Cadastrar o mesmo e-mail duas vezes devolve 409 | Aprovado |
+| CT-01 | RN01, RF01 | Cadastrar o mesmo CPF duas vezes devolve 409 | Aprovado |
+| CT-01b | RN01, RF01 | CPF com dígito verificador inválido é recusado com 400 | Aprovado |
+| CT-01c | RN01, RF01 | CPF com e sem máscara geram o mesmo registro; o banco guarda só os dígitos | Aprovado |
 | CT-02 | RN02, RF01/RF02 | Senha gravada como bcrypt; hash não contém a senha original | Aprovado |
 | CT-03 | RN03, RNF04 | Perfil ALUNO recebe 403 em todas as 13 rotas exclusivas de ADMIN | Aprovado |
 | CT-03b | RF03, RNF04 | Rota privada sem sessão recebe 401; ADMIN acessa o painel | Aprovado |
@@ -38,7 +40,7 @@ npm test
 | CT-13 | RN13, RF10 | Devolução fora de `BOM` exige descrição e grava a ocorrência | Aprovado |
 | CT-14 | RF11, RN03 | Aluno cancela o próprio pedido e não pode cancelar o de outro | Aprovado |
 | CT-15 | RN09, RF05/RF08 | Item com zero unidade continua visível, mas não pode ser solicitado | Aprovado |
-| VP-01 | RF19, LGPD | Vitrine pública não expõe nome de aluno nem e-mail | Aprovado |
+| VP-01 | RF19, LGPD | Vitrine pública não expõe nome de aluno nem CPF | Aprovado |
 | VP-02 | RF19, minimização | Categorias públicas expõem somente `id`, `nome` e `total_itens` | Aprovado |
 | PA-01 | RF14, RN03 | ADMIN recebe o painel composto; ALUNO recebe 403 | Aprovado |
 | QR-01 | RF17, RN03 | ADMIN recebe PNG; ALUNO recebe 403 | Aprovado |

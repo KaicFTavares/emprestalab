@@ -14,8 +14,8 @@ laboratório do ICET, respondendo a três perguntas que hoje só se resolvem inf
 | Ator | Descrição | Como se autentica |
 |---|---|---|
 | Visitante | Qualquer pessoa, sem conta | Não se autentica; acessa apenas a vitrine pública |
-| Aluno | Discente com cadastro aprovado automaticamente | E-mail e senha (sessão) |
-| Administrador | Técnico, professor responsável ou coordenação | E-mail e senha (sessão) |
+| Aluno | Discente com cadastro aprovado automaticamente | CPF e senha (sessão) |
+| Administrador | Técnico, professor responsável ou coordenação | CPF e senha (sessão) |
 
 ## 3. Regras de negócio
 
@@ -23,7 +23,7 @@ Herdadas da proposta e complementadas nesta fase.
 
 | Código | Regra | Onde é garantida |
 |---|---|---|
-| RN01 | O e-mail do usuário é único | `UNIQUE` em `usuarios.email` + `usuarios.servico.js` |
+| RN01 | O CPF do usuário é único | `UNIQUE` em `usuarios.cpf` + `usuarios.servico.js` |
 | RN02 | A senha é armazenada apenas como hash bcrypt | `services/usuarios.servico.js` + `bcryptjs` |
 | RN03 | Apenas Administrador aprova, recusa, retira e devolve | `middlewares/autorizacao.js` |
 | RN04 | Um empréstimo só é aceito se houver unidade disponível no período | `services/emprestimos.disponibilidade.servico.js` + repositório de itens |
@@ -58,7 +58,7 @@ conflito. Esse é o caso de teste `CT-04`.
 
 | Código | Requisito | Ator | Prioridade |
 |---|---|---|---|
-| RF01 | Cadastrar-se com nome, e-mail e senha | Visitante | Must |
+| RF01 | Cadastrar-se com nome, CPF e senha | Visitante | Must |
 | RF02 | Autenticar-se e encerrar sessão | Aluno/Admin | Must |
 | RF03 | Consultar o próprio perfil e perfil de acesso | Ambos | Must |
 | RF04 | Cadastrar, editar, listar e desativar categorias | Admin | Must |

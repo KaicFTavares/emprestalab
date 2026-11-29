@@ -67,7 +67,7 @@ async function emprestimosAtrasados() {
   const { rows } = await consultar(
     `SELECT e.id,
             u.nome AS usuario_nome,
-            u.email AS usuario_email,
+            u.cpf  AS usuario_cpf,
             i.nome AS item_nome,
             i.localizacao,
             e.data_prevista::text AS data_prevista,

@@ -42,7 +42,7 @@
 
 **Fala sugerida:**
 
-> A autenticação usa bcrypt e sessão persistida no PostgreSQL; o cookie é `httpOnly`, usa `SameSite=Lax` e dura oito horas. O frontend esconde ações conforme o perfil, mas a autorização real é repetida no servidor. A vitrine pública usa uma consulta separada que não retorna nome de aluno, e-mail nem histórico, aplicando minimização de dados.
+> A autenticação usa bcrypt e sessão persistida no PostgreSQL; o cookie é `httpOnly`, usa `SameSite=Lax` e dura oito horas. O frontend esconde ações conforme o perfil, mas a autorização real é repetida no servidor. A vitrine pública usa uma consulta separada que não retorna nome de aluno, CPF nem histórico, aplicando minimização de dados.
 
 > A regra central usa intervalos semiabertos: uma devolução no dia 10 e uma retirada no dia 10 não conflitam. Para isso, separamos a data prevista da reserva da data efetiva da retirada no ADR-001. A aprovação recalcula a disponibilidade, porque o estado pode ter mudado desde a solicitação. As decisões de arquitetura estão registradas em ADRs, incluindo as alternativas descartadas.
 
@@ -50,7 +50,7 @@
 
 **Fala sugerida:**
 
-> A suíte executa 22 testes de integração, todos aprovados. O benchmark local, com 500 itens, 50 combinações de filtros e 200 medições, apresentou p50 de 2,36 ms, p95 de 3,39 ms e p99 de 4,05 ms, sem erros, contra a meta de p95 inferior a 500 ms. A verificação de contraste aprovou 17 de 17 pares segundo WCAG 2.1 AA. Esses números comprovam o cenário local da versão; não são apresentados como medição de produção. Agora vou demonstrar o sistema em execução.
+> A suíte executa 24 testes de integração, todos aprovados. O benchmark local, com 500 itens, 50 combinações de filtros e 200 medições, apresentou p50 de 2,36 ms, p95 de 3,39 ms e p99 de 4,05 ms, sem erros, contra a meta de p95 inferior a 500 ms. A verificação de contraste aprovou 17 de 17 pares segundo WCAG 2.1 AA. Esses números comprovam o cenário local da versão; não são apresentados como medição de produção. Agora vou demonstrar o sistema em execução.
 
 **Transição:** “Começo pela vitrine pública, que não exige login, e depois executo o fluxo de empréstimo com persistência no PostgreSQL.”
 
@@ -68,7 +68,7 @@
 ### 00:35–01:20 — login e área administrativa
 
 1. Clicar em **Entrar ou criar conta**.
-2. Entrar com `admin@emprestalab.test` e `Admin@2026`.
+2. Entrar com `529.483.716-19` e `Admin@2026`.
 3. Mostrar o cabeçalho com **Catálogo**, **Meus empréstimos**, **Administração**, **Painel** e o sino.
 4. Abrir **Administração**.
 
@@ -112,7 +112,7 @@
 ### 03:40–04:25 — perspectiva do aluno, histórico e segurança
 
 1. Clicar em **Sair** no cabeçalho.
-2. Entrar como `ana@emprestalab.test` e `Aluno@2026`.
+2. Entrar como `184.726.395-09` e `Aluno@2026`.
 3. Abrir **Meus empréstimos**.
 4. Mostrar o histórico e a solicitação de DHT11 como devolvida.
 5. Abrir o sino e mostrar a notificação de aprovação/retirada/devolução.
@@ -144,7 +144,7 @@ curl -s http://localhost:3000/api
 
 Se o professor convidar para uma síntese antes das perguntas, usar esta estrutura:
 
-> O EmprestaLab resolve a falta de visibilidade e rastreabilidade de recursos compartilhados. A modelagem relacional preserva usuários, itens, categorias, empréstimos e notificações; a arquitetura em camadas mantém regra de negócio fora das rotas e SQL nos repositórios. A RN04 calcula a disponibilidade por intervalos semiabertos e é revalidada na aprovação. A autenticação usa bcrypt e sessão no PostgreSQL. A verificação final possui 22 testes aprovados, benchmark local com p95 de 3,39 ms e contraste 17 de 17 aprovado. As limitações — benchmark local, ausência de HTTPS no ambiente de demonstração e necessidade de transação mais forte para decisões simultâneas — estão documentadas no relatório.
+> O EmprestaLab resolve a falta de visibilidade e rastreabilidade de recursos compartilhados. A modelagem relacional preserva usuários, itens, categorias, empréstimos e notificações; a arquitetura em camadas mantém regra de negócio fora das rotas e SQL nos repositórios. A RN04 calcula a disponibilidade por intervalos semiabertos e é revalidada na aprovação. A autenticação usa bcrypt e sessão no PostgreSQL. A verificação final possui 24 testes aprovados, benchmark local com p95 de 3,39 ms e contraste 17 de 17 aprovado. As limitações — benchmark local, ausência de HTTPS no ambiente de demonstração e necessidade de transação mais forte para decisões simultâneas — estão documentadas no relatório.
 
 ### 00:01:30–05:00 — respostas às perguntas prováveis
 
@@ -161,7 +161,7 @@ Se o professor convidar para uma síntese antes das perguntas, usar esta estrutu
 | Como a senha é protegida? | A senha nunca é gravada em texto puro. O bcrypt gera hash com custo 10; o login compara o hash. O teste CT-02 consulta o banco para confirmar que o hash foi armazenado e que a senha original não aparece. |
 | Como a sessão é protegida? | O cookie contém somente o identificador da sessão, é `httpOnly`, usa `SameSite=Lax` e dura oito horas. O estado da sessão fica no PostgreSQL. Em produção, `secure` é habilitado e o serviço deve estar sob HTTPS. |
 | Esconder o botão de administrador na interface basta? | Não. A interface apenas melhora a experiência. `exigirLogin` e `exigirAdmin` são middlewares do servidor, e o CT-03 percorre 13 rotas administrativas esperando 403 para o perfil ALUNO. |
-| Por que a vitrine pública tem repositório separado? | Para selecionar explicitamente apenas os campos públicos. Isso evita que uma expansão da consulta autenticada exponha nome, e-mail ou histórico por acidente. Os testes verificam a ausência desses campos. |
+| Por que a vitrine pública tem repositório separado? | Para selecionar explicitamente apenas os campos públicos. Isso evita que uma expansão da consulta autenticada exponha nome, CPF ou histórico por acidente. Os testes verificam a ausência desses campos. |
 | Como o atraso é calculado? | O status precisa ser `RETIRADO` e a data prevista deve ser anterior a `CURRENT_DATE`. O cálculo está na visão `vw_emprestimos`; não existe coluna de atraso que possa ficar desatualizada. |
 | Atraso impede novo empréstimo? | Sim. A RN06 consulta os empréstimos vencidos do usuário antes de aceitar a solicitação e devolve 409 com a pendência identificada. |
 | Como o teste garante que o banco de demonstração não seja apagado? | Testes e benchmark usam um banco PostgreSQL temporário cujo nome contém `test`. Antes de qualquer `TRUNCATE`, o helper consulta `current_database()` e aborta se a regra não for satisfeita. |
@@ -188,7 +188,7 @@ npm run benchmark
 npm run test:contrast
 ```
 
-5. Confirmar: 22/22 testes aprovados; benchmark com zero erros; contraste 17/17.
+5. Confirmar: 22/24 testes aprovados; benchmark com zero erros; contraste 17/17.
 6. Executar `npm start` e deixar o servidor pronto.
 7. Abrir as páginas em abas: vitrine, login, administração, painel e terminal.
 8. Reduzir o zoom do navegador para 90% ou 100% e colocar o terminal ao lado da interface.
@@ -229,7 +229,7 @@ ss -ltnp | grep ':3000'
 
 ### Código e documentação
 
-- [ ] `npm test` aprovado: 22/22.
+- [ ] `npm test` aprovado: 24/24.
 - [ ] `npm run benchmark`: p95 abaixo de 500 ms e zero erros.
 - [ ] `npm run test:contrast`: 17/17.
 - [ ] `npm run db:reset`: baseline restaurado.

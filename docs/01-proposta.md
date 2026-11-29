@@ -88,7 +88,7 @@ As regras de negócio definem as decisões que o sistema deve garantir independe
 [quadro: Regras de negócio do EmprestaLab | 12,88]
 | Código | Regra |
 |---|---|
-| RN01 | O e-mail do usuário é único no sistema. |
+| RN01 | O CPF do usuário é único no sistema. |
 | RN02 | A senha é armazenada apenas como hash (bcrypt), nunca em texto puro. |
 | RN03 | Apenas o perfil Administrador aprova, recusa, registra retirada e devolução. |
 | RN04 | Um empréstimo só é aprovado se houver unidade disponível no período solicitado. |

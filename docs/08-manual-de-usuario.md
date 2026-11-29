@@ -110,14 +110,14 @@ Para encerrar o servidor, pressione `Ctrl+C` no terminal.
 
 ### 2.3 Contas de demonstração
 
-| Perfil | E-mail | Senha |
+| Perfil | CPF | Senha |
 |---|---|---|
-| Administrador | `admin@emprestalab.test` | `Admin@2026` |
-| Aluno | `ana@emprestalab.test` | `Aluno@2026` |
-| Aluno | `carlos@emprestalab.test` | `Aluno@2026` |
-| Aluno | `beatriz@emprestalab.test` | `Aluno@2026` |
+| Administrador | `529.483.716-19` | `Admin@2026` |
+| Aluno | `184.726.395-09` | `Aluno@2026` |
+| Aluno | `736.159.482-46` | `Aluno@2026` |
+| Aluno | `905.274.613-34` | `Aluno@2026` |
 
-Essas contas são criadas pelo `db/seed.sql`. O `seed` também cria categorias, itens e exemplos de empréstimo em diferentes situações.
+Essas contas são criadas pelo `db/seed.sql`. O `seed` também cria categorias, itens e exemplos de empréstimo em diferentes situações. Os CPFs são fictícios, gerados apenas para a demonstração.
 
 ### 2.4 Restaurar a demonstração
 
@@ -137,7 +137,7 @@ Execute a suíte de testes:
 npm test
 ```
 
-Na versão documentada, o resultado esperado é **22 testes aprovados e nenhuma falha**. A suíte utiliza um banco temporário isolado e não modifica o banco de demonstração.
+Na versão documentada, o resultado esperado é **24 testes aprovados e nenhuma falha**. A suíte utiliza um banco temporário isolado e não modifica o banco de demonstração.
 
 ---
 
@@ -279,7 +279,7 @@ Cada cartão mostra:
 
 O botão **Solicitar** leva à tela de login/cadastro. Depois de entrar, o sistema abre a página do item selecionado.
 
-> A vitrine não mostra nomes de alunos, e-mails, datas de empréstimo ou histórico. Esses dados só aparecem para usuários autenticados e autorizados.
+> A vitrine não mostra nomes de alunos, CPFs, datas de empréstimo ou histórico. Esses dados só aparecem para usuários autenticados e autorizados.
 
 ---
 
@@ -291,7 +291,7 @@ O botão **Solicitar** leva à tela de login/cadastro. Depois de entrar, o siste
 2. Selecione a aba **Criar conta**.
 3. Preencha:
    - **Nome completo:** mínimo de 3 caracteres;
-   - **E-mail:** único no sistema;
+   - **CPF:** único no sistema;
    - **Senha:** mínimo de 8 caracteres, com pelo menos uma letra e um número.
 4. Clique em **Criar conta**.
 
@@ -299,7 +299,7 @@ O cadastro já abre a sessão e leva ao catálogo. Todo novo cadastro recebe o p
 
 ### 6.2 Entrar
 
-1. Na aba **Entrar**, informe e-mail e senha.
+1. Na aba **Entrar**, informe CPF e senha.
 2. Clique em **Entrar**.
 
 Após entrar, o cabeçalho mostra **Catálogo**, **Meus empréstimos**, o sino de notificações e o botão **Sair**. O perfil administrador também vê **Administração** e **Painel**.
@@ -663,7 +663,7 @@ As barras são proporcionais: a maior barra da lista representa 100% do conjunto
 A tabela final mostra:
 
 - aluno;
-- e-mail de contato;
+- CPF de contato (formatado);
 - item;
 - localização;
 - devolução prevista;
@@ -679,8 +679,8 @@ Clique em **Atualizar** para recalcular os indicadores e a lista.
 
 | Mensagem ou situação | Causa | Solução |
 |---|---|---|
-| **E-mail ou senha incorretos.** | E-mail ou senha não conferem. | Confira os dados e tente novamente. |
-| **Este e-mail já está cadastrado.** | Já existe uma conta com esse e-mail. | Entre na conta existente ou use outro e-mail. |
+| **CPF ou senha incorretos.** | CPF ou senha não conferem. | Confira os dados e tente novamente. |
+| **Este CPF já está cadastrado.** | Já existe uma conta com esse CPF. | Entre na conta existente ou procure a coordenação. |
 | **A senha deve ter no mínimo 8 caracteres, com pelo menos uma letra e um número.** | Senha fora do padrão. | Escolha uma senha que atenda aos três requisitos. |
 | **Sua sessão expirou. Entre novamente para continuar.** | Sessão encerrada ou expirada. | Entre novamente. |
 | **Esta área é exclusiva do perfil administrador.** | Conta sem permissão administrativa. | Entre com uma conta de administrador. |
@@ -709,14 +709,14 @@ Este roteiro mostra o fluxo completo em poucos minutos.
 2. Mostre os destaques da vitrine pública.
 3. Filtre o catálogo por “Sensores”.
 4. Clique em **Solicitar** e explique que o login é necessário.
-5. Entre como `ana@emprestalab.test`.
+5. Entre como `184.726.395-09`.
 6. Abra um item, mostre a linha do tempo e escolha uma data futura.
 7. Envie a solicitação e mostre o status **Solicitado** em **Meus empréstimos**.
 8. Abra o sino e mostre as notificações.
 
 ### 18.2 Parte 2 — administrador
 
-1. Saia e entre como `admin@emprestalab.test`.
+1. Saia e entre como `529.483.716-19`.
 2. Abra **Administração** e mostre o pedido na fila.
 3. **Aprovar** a solicitação e explique a nova verificação de disponibilidade.
 4. **Registrar retirada**.

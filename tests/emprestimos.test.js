@@ -17,7 +17,7 @@ after(descartarBanco);
 
 test('CT-07 — RN05: o prazo de devolução é sete dias após a data prevista de retirada', async () => {
   const aluno = await criarAluno('Aluno do Prazo');
-  const admin = await entrar('admin@emprestalab.test', 'Admin@2026');
+  const admin = await entrar('52948371619', 'Admin@2026');
   const item = await criarItem(admin, { nome: 'Item com prazo padrão' });
   const inicio = somarDias(hojeISO(), 1);
 
@@ -32,8 +32,8 @@ test('CT-07 — RN05: o prazo de devolução é sete dias após a data prevista 
 });
 
 test('CT-08 — RN06: usuário com empréstimo atrasado recebe bloqueio identificando a pendência', async () => {
-  const carlos = await entrar('carlos@emprestalab.test', 'Aluno@2026');
-  const admin = await entrar('admin@emprestalab.test', 'Admin@2026');
+  const carlos = await entrar('73615948246', 'Aluno@2026');
+  const admin = await entrar('52948371619', 'Admin@2026');
   const item = await criarItem(admin, { nome: 'Item bloqueado por atraso' });
 
   const resposta = await carlos.post('/api/emprestimos').send({
@@ -48,7 +48,7 @@ test('CT-08 — RN06: usuário com empréstimo atrasado recebe bloqueio identifi
 });
 
 test('CT-09 — RN08: desativar item preserva o registro e o histórico', async () => {
-  const admin = await entrar('admin@emprestalab.test', 'Admin@2026');
+  const admin = await entrar('52948371619', 'Admin@2026');
   const aluno = await criarAluno('Aluno do Item Desativado');
   const item = await criarItem(admin, { nome: 'Item com histórico' });
 
@@ -75,7 +75,7 @@ test('CT-09 — RN08: desativar item preserva o registro e o histórico', async 
 
 test('CT-10 — RN11: o mesmo aluno não abre duas solicitações vivas do mesmo item', async () => {
   const aluno = await criarAluno('Aluno Duplicador');
-  const admin = await entrar('admin@emprestalab.test', 'Admin@2026');
+  const admin = await entrar('52948371619', 'Admin@2026');
   const item = await criarItem(admin, { nome: 'Item de solicitação única' });
   const inicio = somarDias(hojeISO(), 1);
 
@@ -95,7 +95,7 @@ test('CT-10 — RN11: o mesmo aluno não abre duas solicitações vivas do mesmo
 
 test('RN10 — data de retirada no passado é rejeitada com 422', async () => {
   const aluno = await criarAluno('Aluno de Data Inválida');
-  const admin = await entrar('admin@emprestalab.test', 'Admin@2026');
+  const admin = await entrar('52948371619', 'Admin@2026');
   const item = await criarItem(admin, { nome: 'Item de data inválida' });
 
   const resposta = await aluno.agente.post('/api/emprestimos').send({

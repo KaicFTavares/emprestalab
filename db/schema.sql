@@ -6,16 +6,21 @@
 -- ---------------------------------------------------------------------------
 -- usuarios: alunos e administradores. A senha nunca é gravada em texto puro:
 -- a coluna guarda apenas o hash bcrypt (RN02).
+--
+-- O identificador de acesso é o CPF, como no RU Digital da UFAM. Ele é
+-- guardado só com dígitos (11 caracteres) e formatado apenas na tela. O
+-- dígito verificador é conferido na aplicação, antes de chegar ao banco.
 -- ---------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS usuarios (
   id          SERIAL PRIMARY KEY,
   nome        VARCHAR(120) NOT NULL,
-  email       VARCHAR(160) NOT NULL,
+  cpf         CHAR(11)     NOT NULL,
   senha_hash  VARCHAR(60)  NOT NULL,
   perfil      VARCHAR(10)  NOT NULL DEFAULT 'ALUNO',
   criado_em   TIMESTAMPTZ  NOT NULL DEFAULT now(),
 
-  CONSTRAINT usuarios_email_unico   UNIQUE (email),
+  CONSTRAINT usuarios_cpf_unico     UNIQUE (cpf),
+  CONSTRAINT usuarios_cpf_formato   CHECK (cpf ~ '^[0-9]{11}$'),
   CONSTRAINT usuarios_perfil_valido CHECK (perfil IN ('ALUNO', 'ADMIN')),
   CONSTRAINT usuarios_nome_minimo   CHECK (char_length(trim(nome)) >= 3)
 );

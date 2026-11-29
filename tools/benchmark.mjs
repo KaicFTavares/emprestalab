@@ -107,7 +107,7 @@ async function login(base) {
   const resposta = await fetch(`${base}/api/auth/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify({ email: 'admin@emprestalab.test', senha: 'Admin@2026' }),
+    body: JSON.stringify({ cpf: '52948371619', senha: 'Admin@2026' }),
   });
 
   if (!resposta.ok) throw new Error(`Login do benchmark falhou: ${resposta.status}`);

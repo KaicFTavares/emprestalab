@@ -27,7 +27,7 @@
         <div class="cartao">
           <h1 style="font-size: var(--tamanho-xl)">Entrar no EmprestaLab</h1>
           <p class="texto-suave">
-            Use seu e-mail para acessar o catálogo, solicitar empréstimos e
+            Use seu CPF para acessar o catálogo, solicitar empréstimos e
             acompanhar os prazos.
           </p>
 
@@ -59,9 +59,18 @@
           <!-- Formulário de entrada -->
           <form id="form-login" novalidate>
             <div class="campo">
-              <label for="login-email">E-mail</label>
-              <input type="email" id="login-email" name="email" autocomplete="email" required />
-              <span class="campo__erro" id="erro-login-email" hidden></span>
+              <label for="login-cpf">CPF</label>
+              <input
+                type="text"
+                id="login-cpf"
+                name="cpf"
+                inputmode="numeric"
+                autocomplete="username"
+                placeholder="___.___.___-__"
+                maxlength="14"
+                required
+              />
+              <span class="campo__erro" id="erro-login-cpf" hidden></span>
             </div>
             <div class="campo">
               <label for="login-senha">Senha</label>
@@ -81,9 +90,19 @@
               <span class="campo__erro" id="erro-cad-nome" hidden></span>
             </div>
             <div class="campo">
-              <label for="cad-email">E-mail</label>
-              <input type="email" id="cad-email" name="email" autocomplete="email" required />
-              <span class="campo__erro" id="erro-cad-email" hidden></span>
+              <label for="cad-cpf">CPF</label>
+              <input
+                type="text"
+                id="cad-cpf"
+                name="cpf"
+                inputmode="numeric"
+                autocomplete="off"
+                placeholder="___.___.___-__"
+                maxlength="14"
+                required
+              />
+              <span class="campo__ajuda">Usamos o CPF como identificador de acesso, igual ao RU Digital.</span>
+              <span class="campo__erro" id="erro-cad-cpf" hidden></span>
             </div>
             <div class="campo">
               <label for="cad-senha">Senha</label>
@@ -102,8 +121,9 @@
         <div class="cartao cartao--compacto" style="margin-top: var(--e-4)">
           <h2 style="font-size: var(--tamanho-md)">Contas de demonstração</h2>
           <p class="texto-pequeno texto-suave">
-            <strong>Administrador:</strong> admin@emprestalab.test · Admin@2026<br />
-            <strong>Aluno:</strong> ana@emprestalab.test · Aluno@2026
+            <strong>Administrador:</strong> 529.483.716-19 · Admin@2026<br />
+            <strong>Aluno:</strong> 184.726.395-09 · Aluno@2026<br />
+            <span class="texto-suave">Os CPFs são fictícios, criados apenas para a demonstração.</span>
           </p>
         </div>
       </div>

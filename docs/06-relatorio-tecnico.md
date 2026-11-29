@@ -9,7 +9,7 @@ professor: Prof. Antônio Alberto
 cidade: Itacoatiara – AM
 ano: 2026
 natureza: Relatório técnico apresentado à disciplina de Programação Web, do Curso de Engenharia de Software do Instituto de Ciências Exatas e Tecnologia da Universidade Federal do Amazonas, como requisito parcial de avaliação.
-resumo: Este relatório técnico documenta o desenvolvimento do EmprestaLab, sistema web realizado para responder à falta de visibilidade sobre a existência, localização e disponibilidade de componentes e equipamentos de laboratório do ICET/UFAM. A solução foi construída segundo um processo de engenharia de software que compreendeu descoberta, requisitos, modelagem relacional, arquitetura em camadas, implementação incremental e verificação. O sistema utiliza Node.js com Express, PostgreSQL, HTML5, CSS3 e JavaScript sem framework de interface. A arquitetura separa rotas, controladores, serviços e repositórios, com regras de negócio no servidor e consultas SQL parametrizadas. Foram implementados: autenticação por sessão persistida, vitrine pública, catálogo com filtros, cálculo de disponibilidade por período, fluxo de solicitação e devolução, notificações internas, administração, painel de indicadores e código QR administrativo. A avaliação automatizada compreendeu 22 testes de integração, todos aprovados. O benchmark local de 500 itens e 200 requisições mensuradas apresentou p50 de 2,36 ms, p95 de 3,39 ms e p99 de 4,05 ms, sem erros, atendendo à meta de p95 inferior a 500 ms. A verificação automatizada de contraste aprovou 17 de 17 pares segundo o critério WCAG 2.1 AA. O relatório também discute limitações, decisões de arquitetura e condições de reprodução da avaliação.
+resumo: Este relatório técnico documenta o desenvolvimento do EmprestaLab, sistema web realizado para responder à falta de visibilidade sobre a existência, localização e disponibilidade de componentes e equipamentos de laboratório do ICET/UFAM. A solução foi construída segundo um processo de engenharia de software que compreendeu descoberta, requisitos, modelagem relacional, arquitetura em camadas, implementação incremental e verificação. O sistema utiliza Node.js com Express, PostgreSQL, HTML5, CSS3 e JavaScript sem framework de interface. A arquitetura separa rotas, controladores, serviços e repositórios, com regras de negócio no servidor e consultas SQL parametrizadas. Foram implementados: autenticação por sessão persistida, vitrine pública, catálogo com filtros, cálculo de disponibilidade por período, fluxo de solicitação e devolução, notificações internas, administração, painel de indicadores e código QR administrativo. A avaliação automatizada compreendeu 24 testes de integração, todos aprovados. O benchmark local de 500 itens e 200 requisições mensuradas apresentou p50 de 2,36 ms, p95 de 3,39 ms e p99 de 4,05 ms, sem erros, atendendo à meta de p95 inferior a 500 ms. A verificação automatizada de contraste aprovou 17 de 17 pares segundo o critério WCAG 2.1 AA. O relatório também discute limitações, decisões de arquitetura e condições de reprodução da avaliação.
 palavras_chave: Engenharia de software; Programação web; Node.js; Express; PostgreSQL; gestão de empréstimos.
 ---
 
@@ -78,7 +78,7 @@ A autenticação utiliza senha com hash bcrypt e sessão no servidor. O cookie c
 
 As mensagens de erro indicam causa e ação esperada, princípio alinhado às heurísticas de prevenção e recuperação de erros de Nielsen (1994). A interface usa HTML semântico, campos rotulados, navegação por teclado e contraste verificado. O WCAG 2.1 AA estabelece razão de contraste mínima de 4,5:1 para texto comum (W3C, 2023).
 
-A vitrine pública aplica minimização de dados. A consulta pública seleciona somente identificação e características do item, sem nome de aluno, e-mail, datas de empréstimo ou histórico. Essa prática busca atender ao princípio da necessidade descrito no art. 6º, III, da Lei nº 13.709/2018 (BRASIL, 2018).
+A vitrine pública aplica minimização de dados. A consulta pública seleciona somente identificação e características do item, sem nome de aluno, CPF, datas de empréstimo ou histórico. Essa prática busca atender ao princípio da necessidade descrito no art. 6º, III, da Lei nº 13.709/2018 (BRASIL, 2018).
 
 ## 3 METODOLOGIA
 
@@ -105,18 +105,18 @@ O repositório inclui `db/schema.sql`, `db/seed.sql`, `.env.example` e comandos 
 
 ### 3.3 Estratégia de testes
 
-A suíte compreende 22 testes de integração, executados com `--test-concurrency=1`. Cada arquivo de teste prepara um banco PostgreSQL temporário, aplica o esquema e os dados iniciais de seed, executa operações HTTP por `supertest` e remove o banco ao final. Antes de qualquer `TRUNCATE`, o helper consulta `current_database()` e recusa a operação se o nome não contiver `test`.
+A suíte compreende 24 testes de integração, executados com `--test-concurrency=1`. Cada arquivo de teste prepara um banco PostgreSQL temporário, aplica o esquema e os dados iniciais de seed, executa operações HTTP por `supertest` e remove o banco ao final. Antes de qualquer `TRUNCATE`, o helper consulta `current_database()` e recusa a operação se o nome não contiver `test`.
 
 [quadro: Distribuição dos testes automatizados por tema de verificação | 36,64]
 | Tema | Casos | Resultado |
 |---|---:|---|
-| Autenticação e unicidade | CT-01 e CT-02 | 2 aprovados |
+| Autenticação, unicidade e CPF | CT-01, CT-01b, CT-01c e CT-02 | 4 aprovados |
 | Autorização e sessão | CT-03, CT-03b e CT-03c | 3 aprovados |
 | Disponibilidade e sobreposição | CT-04, CT-05 e CT-06 | 3 aprovados |
 | Prazo, atraso, exclusão lógica e duplicidade | CT-07 a CT-10 e RN10 | 5 aprovados |
 | Ciclo do empréstimo | CT-11 a CT-15 | 5 aprovados |
 | Vitrine, painel e código QR | VP-01, VP-02, PA-01 e QR-01 | 4 aprovados |
-| Total | 22 | 22 aprovados, 0 falhas |
+| Total | 24 | 24 aprovados, 0 falhas |
 
 Os testes cobrem o comportamento observável pela API e a persistência no banco. Casos de interface são complementados por inspeção manual no navegador, registrada na matriz de testes.
 
@@ -151,7 +151,7 @@ O esquema implementado contém cinco tabelas, uma visão (`view`) e índices par
 [quadro: Principais entidades e restrições de integridade | 18,30,52]
 | Tabela | Chave primária | Integridade relevante |
 |---|---|---|
-| `usuarios` | `id` | e-mail único; perfil `ALUNO` ou `ADMIN`; nome mínimo |
+| `usuarios` | `id` | CPF único (11 dígitos, dígito verificador validado); perfil `ALUNO` ou `ADMIN`; nome mínimo |
 | `categorias` | `id` | nome único |
 | `itens` | `id` | categoria estrangeira com `ON DELETE RESTRICT`; quantidade não negativa |
 | `emprestimos` | `id` | chaves estrangeiras de usuário, item e aprovador; status e datas validados |
@@ -166,7 +166,7 @@ A coluna `ativo` em `itens` realiza exclusão lógica. O `ON DELETE RESTRICT` im
 [quadro: Regras de negócio implementadas no servidor | 12,42,46]
 | Código | Regra | Garantia principal |
 |---|---|---|
-| RN01 | E-mail único | `UNIQUE` e tratamento de conflito |
+| RN01 | CPF único | `UNIQUE` e tratamento de conflito |
 | RN02 | Senha em hash | bcrypt com custo 10 |
 | RN03 | Ações administrativas | middleware `exigirAdmin` |
 | RN04 | Unidade livre no período | cálculo e revalidação da disponibilidade |
@@ -295,7 +295,7 @@ A vitrine é pública; a navegação muda conforme a sessão. O sino busca notif
 
 ### 5.5 Autenticação e sessão
 
-No cadastro, o serviço normaliza o e-mail, valida nome, e-mail e senha, gera hash bcrypt e grava o usuário. A restrição `UNIQUE` é a garantia final contra duplicidade. No login, o e-mail é consultado e a senha é comparada com `compare` do bcrypt. O controlador e o serviço definem a sessão com `id`, `nome`, `e-mail` e `perfil`.
+No cadastro, o serviço normaliza o CPF (remove pontos e traço), confere o dígito verificador pelo algoritmo módulo 11, valida nome e senha, gera hash bcrypt e grava o usuário. A restrição `UNIQUE` é a garantia final contra duplicidade. No login, o CPF é consultado e a senha é comparada com `compare` do bcrypt. O controlador e o serviço definem a sessão com `id`, `nome`, `cpf` e `perfil`.
 
 `connect-pg-simple` grava as sessões na tabela `sessoes`. Com `rolling: true`, a duração é renovada a cada atividade; com `saveUninitialized: false`, sessões anônimas não são persistidas. O logout destrói o registro e limpa o cookie.
 
@@ -336,7 +336,7 @@ A demonstração com os dados de seed mostrou 17 itens, 6 categorias e 6 emprés
 | Casos ignorados | 0 |
 | Banco de demonstração alterado | Não |
 
-A cobertura automatizada confirmou: unicidade de e-mail; hash bcrypt; autenticação e autorização; treze rotas administrativas; intervalos encostados; próxima data livre; revalidação na aprovação; prazo de sete dias; atraso; exclusão lógica; duplicidade; data no passado; retirada e devolução; motivo de recusa; ocorrência de avaria; cancelamento próprio; item sem unidades; minimização da vitrine; painel e código QR.
+A cobertura automatizada confirmou: unicidade de CPF; hash bcrypt; autenticação e autorização; treze rotas administrativas; intervalos encostados; próxima data livre; revalidação na aprovação; prazo de sete dias; atraso; exclusão lógica; duplicidade; data no passado; retirada e devolução; motivo de recusa; ocorrência de avaria; cancelamento próprio; item sem unidades; minimização da vitrine; painel e código QR.
 
 ### 6.3 Desempenho — RNF01
 
@@ -396,7 +396,7 @@ A suíte cobre as regras centrais, mas não substitui toda verificação de inte
 
 O EmprestaLab transforma uma necessidade concreta de visibilidade e controle em um sistema web funcional. O resultado atende à busca, ao cálculo de disponibilidade, ao fluxo operacional do empréstimo, à preservação do histórico, à identificação de atrasos, à gestão administrativa, à vitrine pública e às notificações internas. A arquitetura adotada separa a tradução HTTP das regras de negócio e isola o SQL em repositórios parametrizados. O modelo relacional representa usuários, categorias, itens, empréstimos e notificações, e deriva variáveis como atraso e disponibilidade atual, em vez de armazenar dados inconsistentes.
 
-A verificação demonstrou 22 testes de integração aprovados, p95 local de 3,39 ms diante da meta de 500 ms e aprovação de 17 de 17 pares de contraste. Esses resultados sustentam os objetivos funcionais e não funcionais declarados para a versão entregue, enquanto as limitações explícitas impedem que a medição local seja interpretada como garantia de produção. O projeto atende, assim, aos requisitos acadêmicos da disciplina e oferece uma base coerente para evolução futura em segurança, concorrência, comunicação em tempo real e integração institucional.
+A verificação demonstrou 24 testes de integração aprovados, p95 local de 3,39 ms diante da meta de 500 ms e aprovação de 17 de 17 pares de contraste. Esses resultados sustentam os objetivos funcionais e não funcionais declarados para a versão entregue, enquanto as limitações explícitas impedem que a medição local seja interpretada como garantia de produção. O projeto atende, assim, aos requisitos acadêmicos da disciplina e oferece uma base coerente para evolução futura em segurança, concorrência, comunicação em tempo real e integração institucional.
 
 ## REFERÊNCIAS
 

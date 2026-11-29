@@ -7,8 +7,9 @@
  * aplicação vai acessar.
  *
  * Uso:
- *   npm run db:init   cria o banco e completa o seed sem apagar dados
- *   npm run db:reset  recria o baseline de demonstração (uso local)
+ *   npm run db:init      cria o banco e completa o seed sem apagar dados
+ *   npm run db:reset     recria o baseline de demonstração (uso local)
+ *   npm run db:recriar   apaga as tabelas e recria tudo do zero
  */
 const fs = require('node:fs/promises');
 const path = require('node:path');
@@ -19,6 +20,15 @@ require('../src/config/ambiente'); // carrega o .env
 const url = new URL(process.env.DATABASE_URL);
 const nomeBanco = url.pathname.replace('/', '');
 const RESETAR_DADOS = process.argv.includes('--reset');
+const RECRIAR_ESTRUTURA = process.argv.includes('--recriar');
+
+// Bancos onde é aceitável apagar tabelas. Qualquer outro nome é recusado,
+// para um comando de preparação de apresentação nunca destruir dados reais.
+const BANCOS_RECRIAVEIS = new Set(['emprestalab', 'neondb']);
+
+function bancoPodeSerRecriado() {
+  return BANCOS_RECRIAVEIS.has(nomeBanco) || nomeBanco.endsWith('_demo');
+}
 
 // Conexão inicial no banco padrão "postgres", só para criar o banco.
 function clienteDeManutencao() {
@@ -89,6 +99,22 @@ async function principal() {
   const cliente = new Client({ connectionString: url.toString() });
   await cliente.connect();
   try {
+    if (RECRIAR_ESTRUTURA) {
+      if (!bancoPodeSerRecriado()) {
+        throw new Error(
+          `Recriação recusada para o banco "${nomeBanco}". Use apenas "emprestalab", "neondb" ou um nome terminado em "_demo".`
+        );
+      }
+      // DROP em vez de TRUNCATE: serve quando o schema.sql mudou e as tabelas
+      // antigas (por exemplo, com a coluna email) ainda existem.
+      await cliente.query(
+        `DROP TABLE IF EXISTS
+           sessoes, notificacoes, emprestimos, itens, categorias, usuarios
+         CASCADE`
+      );
+      console.log('  tabelas antigas removidas.');
+    }
+
     await aplicar('schema.sql', cliente);
     if (RESETAR_DADOS) await resetarDados(cliente);
     await aplicar('seed.sql', cliente);

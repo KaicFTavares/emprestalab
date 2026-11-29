@@ -84,7 +84,12 @@ async function carregarPainel() {
       for (const emprestimo of dados.emprestimos_atrasados) {
         const linha = criarElemento('tr');
         linha.append(criarElemento('td', { texto: emprestimo.usuario_nome, 'data-rotulo': 'Aluno' }));
-        linha.append(criarElemento('td', { texto: emprestimo.usuario_email, 'data-rotulo': 'Contato' }));
+        linha.append(
+          criarElemento('td', {
+            texto: formatarCpf(emprestimo.usuario_cpf),
+            'data-rotulo': 'Contato',
+          })
+        );
         linha.append(criarElemento('td', { texto: emprestimo.item_nome, 'data-rotulo': 'Item' }));
         linha.append(
           criarElemento('td', { texto: emprestimo.localizacao, 'data-rotulo': 'Localização' })

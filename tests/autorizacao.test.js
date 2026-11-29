@@ -9,7 +9,7 @@ before(prepararBanco);
 after(descartarBanco);
 
 test('CT-03 — RN03/RNF04: perfil ALUNO recebe 403 em todas as rotas exclusivas de ADMIN', async () => {
-  const aluno = await entrar('ana@emprestalab.test', 'Aluno@2026');
+  const aluno = await entrar('18472639509', 'Aluno@2026');
 
   const casos = [
     ['POST', '/api/itens', { nome: 'Não deve criar' }],
@@ -40,14 +40,14 @@ test('CT-03 — rota privada exige sessão e administrador consegue acessar', as
   const anonimo = await request(app).get('/api/itens');
   assert.equal(anonimo.status, 401, anonimo.text);
 
-  const admin = await entrar('admin@emprestalab.test', 'Admin@2026');
+  const admin = await entrar('52948371619', 'Admin@2026');
   const painel = await admin.get('/api/painel/resumo');
   assert.equal(painel.status, 200, painel.text);
   assert.ok(painel.body.dados.resumo);
 });
 
 test('CT-03 — escrita de item é autorizada somente para ADMIN', async () => {
-  const admin = await entrar('admin@emprestalab.test', 'Admin@2026');
+  const admin = await entrar('52948371619', 'Admin@2026');
   const item = await criarItem(admin, { nome: 'Item exclusivo de administrador' });
   assert.equal(item.ativo, true);
 });

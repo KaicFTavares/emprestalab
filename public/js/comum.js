@@ -162,6 +162,37 @@ function formatarDataLonga(iso) {
   return `${Number(partes[2])} de ${MESES[Number(partes[1]) - 1]} de ${partes[0]}`;
 }
 
+/** "52948371619" → "529.483.716-19". Usado para exibir o CPF na tela. */
+function formatarCpf(cpf) {
+  const digitos = String(cpf ?? '').replace(/\D/g, '');
+  if (digitos.length !== 11) return String(cpf ?? '—');
+  return `${digitos.slice(0, 3)}.${digitos.slice(3, 6)}.${digitos.slice(6, 9)}-${digitos.slice(9)}`;
+}
+
+/**
+ * Confere o dígito verificador do CPF no navegador.
+ * É a mesma regra do servidor, repetida aqui só para avisar o usuário antes de
+ * enviar o formulário. Quem decide de verdade continua sendo o servidor.
+ */
+function validarCpf(cpf) {
+  const digitos = String(cpf ?? '').replace(/\D/g, '');
+  if (digitos.length !== 11 || /^(\d)\1{10}$/.test(digitos)) return false;
+
+  const calcularDigito = (base) => {
+    let soma = 0;
+    for (let i = 0; i < base.length; i += 1) {
+      soma += Number(base[i]) * (base.length + 1 - i);
+    }
+    const resto = (soma * 10) % 11;
+    return resto === 10 ? 0 : resto;
+  };
+
+  const base = digitos.slice(0, 9);
+  const primeiro = calcularDigito(base);
+  const segundo = calcularDigito(base + primeiro);
+  return digitos === `${base}${primeiro}${segundo}`;
+}
+
 /** Data e hora do banco (timestamp com fuso) → "21/11/2026 às 08:30". */
 function formatarDataHora(valor) {
   if (!valor) return '—';

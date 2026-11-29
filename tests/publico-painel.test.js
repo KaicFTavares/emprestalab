@@ -20,7 +20,7 @@ test('vitrine pública — consulta sem sessão não expõe dados de usuários',
     assert.ok(item.categoria);
     assert.ok(item.localizacao);
     assert.equal(item.usuario_nome, undefined);
-    assert.equal(item.email, undefined);
+    assert.equal(item.cpf, undefined);
   }
 });
 
@@ -34,7 +34,7 @@ test('vitrine pública — categorias trazem somente dados de catálogo', async 
 });
 
 test('painel — ADMIN recebe indicadores e ALUNO recebe 403', async () => {
-  const admin = await entrar('admin@emprestalab.test', 'Admin@2026');
+  const admin = await entrar('52948371619', 'Admin@2026');
   const painel = await admin.get('/api/painel/resumo');
 
   assert.equal(painel.status, 200, painel.text);
@@ -49,7 +49,7 @@ test('painel — ADMIN recebe indicadores e ALUNO recebe 403', async () => {
 });
 
 test('QR code — ADMIN recebe uma imagem PNG e ALUNO recebe 403', async () => {
-  const admin = await entrar('admin@emprestalab.test', 'Admin@2026');
+  const admin = await entrar('52948371619', 'Admin@2026');
   const item = await criarItem(admin, { nome: 'Item com etiqueta QR' });
 
   const resposta = await admin.get(`/api/itens/${item.id}/qrcode`);

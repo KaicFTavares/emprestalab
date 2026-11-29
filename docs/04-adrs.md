@@ -156,3 +156,18 @@ laboratório e em um servidor na nuvem. Nenhuma data de negócio depende do fuso
 **Decisão.** O helper de ambiente redireciona `DATABASE_URL` para `emprestalab_test_<pid>` antes de carregar a aplicação. O nome é validado, precisa conter `test`, e uma segunda guarda consulta `current_database()` antes de qualquer `TRUNCATE`. O banco é removido ao final. O benchmark usa o mesmo isolamento e uma carga sintética de 500 itens.
 
 **Consequências.** Testes e benchmark são reproduzíveis e não alteram o banco de demonstração. O preço é o custo de criar e descartar um banco por execução. A medição continua sendo local: não representa latência de produção em nuvem.
+
+---
+
+## ADR-008 — CPF como identificador de acesso
+
+**Data:** 29/11/2026
+**Status:** aceito
+
+**Contexto.** O sistema nasceu com e-mail e senha. O RU Digital da UFAM usa CPF e senha, e a coordenação do ICET já trabalha com o CPF como identificador do aluno. Manter e-mail obrigatório criava um dado extra que o aluno teria de inventar, sem relação com o cadastro acadêmico.
+
+**Decisão.** O identificador de acesso passa a ser o CPF. A aplicação remove pontos e traço antes de qualquer uso (`normalizarCpf`), confere o dígito verificador pelo algoritmo módulo 11 (`validarCpf`) e grava apenas os 11 dígitos na coluna `usuarios.cpf`, com `UNIQUE` e `CHECK` de formato. A formatação `000.000.000-00` existe somente na apresentação.
+
+**Alternativas descartadas.** Manter e-mail: não conversa com o padrão institucional e exige um dado que o aluno não usa no dia a dia. CPF com validação apenas no cliente: qualquer chamada direta à API gravaria um CPF inexistente, porque validação no cliente é conveniência, não regra.
+
+**Consequências.** O login fica alinhado ao sistema da universidade e a duplicidade é barrada no banco. Como o CPF é dado pessoal, ele é exibido formatado, nunca em texto puro em consultas públicas, e os valores do `seed` são fictícios. A limitação é conhecida e está registrada: o sistema não consulta a base da UFAM, portanto o CPF identifica a conta, mas não comprova vínculo com o ICET. Essa comprovação exigiria integração institucional, fora do escopo desta entrega.

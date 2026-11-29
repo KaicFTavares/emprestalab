@@ -25,7 +25,7 @@ async function solicitarItem(aluno, itemId) {
 }
 
 test('CT-11 — RN07: retirada e devolução registram datas e estado de conservação', async () => {
-  const admin = await entrar('admin@emprestalab.test', 'Admin@2026');
+  const admin = await entrar('52948371619', 'Admin@2026');
   const aluno = await criarAluno('Aluno do Ciclo Completo');
   const item = await criarItem(admin, { nome: 'Item do ciclo completo' });
   const emprestimo = await solicitarItem(aluno, item.id);
@@ -54,7 +54,7 @@ test('CT-11 — RN07: retirada e devolução registram datas e estado de conserv
 });
 
 test('CT-12 — RN12: recusa exige motivo com pelo menos cinco caracteres', async () => {
-  const admin = await entrar('admin@emprestalab.test', 'Admin@2026');
+  const admin = await entrar('52948371619', 'Admin@2026');
   const aluno = await criarAluno('Aluno da Recusa');
   const item = await criarItem(admin, { nome: 'Item recusado' });
   const emprestimo = await solicitarItem(aluno, item.id);
@@ -74,7 +74,7 @@ test('CT-12 — RN12: recusa exige motivo com pelo menos cinco caracteres', asyn
 });
 
 test('CT-13 — RN13: devolução diferente de BOM exige descrição da ocorrência', async () => {
-  const admin = await entrar('admin@emprestalab.test', 'Admin@2026');
+  const admin = await entrar('52948371619', 'Admin@2026');
   const aluno = await criarAluno('Aluno da Ocorrência');
   const item = await criarItem(admin, { nome: 'Item com avaria' });
   const emprestimo = await solicitarItem(aluno, item.id);
@@ -101,7 +101,7 @@ test('CT-13 — RN13: devolução diferente de BOM exige descrição da ocorrên
 test('CT-14 — RF11: o aluno cancela a própria solicitação, mas não a de outro', async () => {
   const primeiro = await criarAluno('Primeiro Cancelador');
   const segundo = await criarAluno('Segundo Cancelador');
-  const admin = await entrar('admin@emprestalab.test', 'Admin@2026');
+  const admin = await entrar('52948371619', 'Admin@2026');
   const item = await criarItem(admin, { nome: 'Item cancelável' });
 
   const emprestimo = await solicitarItem(primeiro, item.id);
@@ -121,7 +121,7 @@ test('CT-14 — RF11: o aluno cancela a própria solicitação, mas não a de ou
 });
 
 test('CT-15 — RN09: item sem unidades permanece visível, mas não pode ser solicitado', async () => {
-  const admin = await entrar('admin@emprestalab.test', 'Admin@2026');
+  const admin = await entrar('52948371619', 'Admin@2026');
   const aluno = await criarAluno('Aluno do Item Zerado');
 
   const catalogo = await admin

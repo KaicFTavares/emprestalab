@@ -1,25 +1,25 @@
 const { consultar } = require('../config/db');
 
 // Colunas que podem ser devolvidas ao cliente. senha_hash NUNCA entra aqui.
-const CAMPOS_PUBLICOS = 'id, nome, email, perfil, criado_em';
+const CAMPOS_PUBLICOS = 'id, nome, cpf, perfil, criado_em';
 
-async function criar({ nome, email, senhaHash, perfil }) {
+async function criar({ nome, cpf, senhaHash, perfil }) {
   const { rows } = await consultar(
-    `INSERT INTO usuarios (nome, email, senha_hash, perfil)
+    `INSERT INTO usuarios (nome, cpf, senha_hash, perfil)
      VALUES ($1, $2, $3, $4)
      RETURNING ${CAMPOS_PUBLICOS}`,
-    [nome, email, senhaHash, perfil]
+    [nome, cpf, senhaHash, perfil]
   );
   return rows[0];
 }
 
 /** Busca incluindo o hash, porque a autenticação precisa compará-lo. */
-async function buscarPorEmail(email) {
+async function buscarPorCpf(cpf) {
   const { rows } = await consultar(
-    `SELECT id, nome, email, senha_hash, perfil
+    `SELECT id, nome, cpf, senha_hash, perfil
        FROM usuarios
-      WHERE email = $1`,
-    [email]
+      WHERE cpf = $1`,
+    [cpf]
   );
   return rows[0] ?? null;
 }
@@ -32,4 +32,4 @@ async function buscarPorId(id) {
   return rows[0] ?? null;
 }
 
-module.exports = { criar, buscarPorEmail, buscarPorId };
+module.exports = { criar, buscarPorCpf, buscarPorId };

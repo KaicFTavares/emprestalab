@@ -12,26 +12,49 @@ const app = require('../../src/app');
 const { consultar } = require('../../src/config/db');
 const { hojeISO, somarDias } = require('../../src/utils/validacao');
 
+/**
+ * Gera um CPF fictício válido (dígito verificador correto).
+ * Cada chamada devolve um número diferente, para os testes poderem criar
+ * vários alunos sem esbarrar no UNIQUE do banco.
+ */
+let contadorCpf = 0;
+function gerarCpf() {
+  contadorCpf += 1;
+  const semente = String(Date.now()).slice(-6) + String(contadorCpf).padStart(3, '0');
+  const base = semente.slice(-9).padStart(9, '0');
+
+  const calcularDigito = (trecho) => {
+    let soma = 0;
+    for (let i = 0; i < trecho.length; i += 1) {
+      soma += Number(trecho[i]) * (trecho.length + 1 - i);
+    }
+    const resto = (soma * 10) % 11;
+    return resto === 10 ? 0 : resto;
+  };
+
+  const primeiro = calcularDigito(base);
+  return `${base}${primeiro}${calcularDigito(base + primeiro)}`;
+}
+
 /** Cria um aluno pela API pública e devolve o agente com a sessão iniciada. */
 async function criarAluno(nome = 'Aluno de Teste') {
-  const sufixo = `${Date.now()}-${Math.floor(Math.random() * 100000)}`;
-  const email = `aluno-${sufixo}@emprestalab.test`;
+  const cpf = gerarCpf();
 
   const agente = request.agent(app);
   const resposta = await agente.post('/api/auth/cadastro').send({
     nome,
-    email,
+    cpf,
     senha: 'Aluno@2026',
   });
 
   assert.equal(resposta.status, 201, resposta.text);
-  return { agente, usuario: resposta.body.dados.usuario, email };
+  return { agente, usuario: resposta.body.dados.usuario, cpf };
 }
 
 /** Autentica uma conta de demonstração e devolve o agente HTTP. */
-async function entrar(email, senha) {
+async function entrar(cpf, senha) {
   const agente = request.agent(app);
-  const resposta = await agente.post('/api/auth/login').send({ email, senha });
+  const resposta = await agente.post('/api/auth/login').send({ cpf, senha });
 
   assert.equal(resposta.status, 200, resposta.text);
   return agente;
@@ -63,8 +86,9 @@ async function aprovar(agenteAdmin, emprestimoId) {
 }
 
 /** Verifica no banco se a senha foi armazenada somente como hash bcrypt. */
-async function hashDe(email) {
-  const { rows } = await consultar('SELECT senha_hash FROM usuarios WHERE email = $1', [email]);
+async function hashDe(cpf) {
+  const digitos = String(cpf).replace(/\D/g, '');
+  const { rows } = await consultar('SELECT senha_hash FROM usuarios WHERE cpf = $1', [digitos]);
   return rows[0]?.senha_hash ?? null;
 }
 
@@ -81,6 +105,7 @@ module.exports = {
   aprovar,
   hashDe,
   senhaConfere,
+  gerarCpf,
   hojeISO,
   somarDias,
 };
