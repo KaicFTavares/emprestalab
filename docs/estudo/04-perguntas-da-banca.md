@@ -196,6 +196,8 @@ Com `<=` e `>=`, um empréstimo que termina no dia 08 bloquearia uma retirada no
 
 ---
 
+# D. Sessão e autenticação
+
 ## Q15 — Como a senha é protegida?
 
 **Curta.**
@@ -248,7 +250,7 @@ O Express decide se pode gravar cookie `secure` com base no protocolo que ele v�
 
 ---
 
-# D. Autorização e segurança
+# E. Autorização e segurança
 
 ## Q19 — Como funciona o login por CPF?
 
@@ -315,7 +317,7 @@ Os dados vêm do banco e podem ter sido digitados por qualquer pessoa. `escaparH
 
 ---
 
-# E. Regras de negócio
+# F. Regras de negócio
 
 ## Q24 ⭐ — Descreva o fluxo de um empréstimo.
 
@@ -395,7 +397,7 @@ Quando a lista de notificações é consultada, o serviço busca empréstimos at
 
 ---
 
-# F. Front-end e qualidade
+# G. Front-end e qualidade
 
 ## Q30 — Como o front-end conversa com a API?
 
