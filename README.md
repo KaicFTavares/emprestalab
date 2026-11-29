@@ -310,20 +310,28 @@ O arquivo `vercel.json` encaminha páginas e API para `api/index.js`, que export
 o mesmo app Express usado localmente. Como o Express serve `public/`, a
 publicação mantém HTML, CSS, JavaScript, fontes e imagens no mesmo domínio.
 
-A Vercel não hospeda PostgreSQL. Antes do primeiro deploy, crie um banco
-gratuito no Neon, Supabase ou Vercel Postgres e aplique o schema nele:
+O banco continua sendo **PostgreSQL**, como exige a disciplina. O que muda é
+onde ele roda: a Vercel é serverless e não hospeda um PostgreSQL local, então a
+aplicação se conecta a um PostgreSQL gerenciado na nuvem. O Neon, usado aqui, é
+exatamente isso — PostgreSQL 18 com SSL. O driver (`pg`), o `schema.sql`, o
+`seed.sql` e todas as consultas são os mesmos do ambiente local.
+
+Depois de instalar a integração do Neon no projeto da Vercel, a variável
+`DATABASE_URL` é criada automaticamente em Production, Preview e Development.
+Aplique o schema e o seed nesse banco:
 
 ```bash
-DATABASE_URL='postgres://usuario:senha@host/banco?sslmode=require' npm run db:init
+vercel env pull .env.local
+DATABASE_URL="$(grep '^DATABASE_URL=' .env.local | cut -d= -f2- | tr -d '\"')" npm run db:init
 ```
 
-No painel da Vercel, importe o repositório do GitHub e cadastre as variáveis:
+Cadastre também o segredo da sessão (a Vercel define `NODE_ENV=production`
+sozinha; não é preciso criá-la à mão):
 
 | Variável | Valor |
 |---|---|
-| `DATABASE_URL` | string de conexão do PostgreSQL hospedado, com SSL |
+| `DATABASE_URL` | criada pela integração do Neon, com SSL |
 | `SEGREDO_SESSAO` | valor aleatório de 64 caracteres hexadecimais |
-| `NODE_ENV` | `production` |
 
 Gere o segredo com:
 
@@ -331,10 +339,13 @@ Gere o segredo com:
 node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ```
 
+```bash
+printf '%s' "$(node -e "console.log(require('crypto').randomBytes(32).toString('hex'))")" \
+  | npx vercel env add SEGREDO_SESSAO production
+```
+
 O preset de framework pode ficar em **Other**. O `vercel.json` já define a
-função serverless e inclui `public/` no pacote. Depois do deploy, a mesma
-`DATABASE_URL` usada no `db:init` deve estar disponível em Production,
-Preview e Development.
+função serverless e inclui `public/` no pacote.
 
 Para publicar pela CLI:
 
@@ -342,6 +353,13 @@ Para publicar pela CLI:
 npx vercel          # primeiro deploy e vínculo do projeto
 npx vercel --prod   # deploy de produção
 ```
+
+O app roda atrás do proxy da Vercel, por isso `src/app.js` chama
+`app.set('trust proxy', 1)`. Sem isso o Express não enxerga a conexão como
+HTTPS, recusa gravar o cookie `secure` e o login parece funcionar (HTTP 200)
+mas o usuário volta deslogado na requisição seguinte.
+
+**Publicado em:** <https://emprestalab-dun.vercel.app>
 
 ## Status
 
@@ -356,6 +374,7 @@ npx vercel --prod   # deploy de produção
 | Benchmark e contraste | concluído |
 | Tipografia própria e layout responsivo | concluído |
 | Configuração de publicação (GitHub + Vercel) | concluído |
+| Deploy de produção com PostgreSQL gerenciado (Neon) | concluído |
 | Relatório técnico e roteiro de defesa | concluído |
 
 ## Licença
