@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="772" viewBox="0 0 1000 772" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6b73"/>
+    </marker>
+    <marker id="seta-verde" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#00874a"/>
+    </marker>
+    <marker id="seta-vermelha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#a8342b"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="772" fill="#ffffff"/>
+  <text x="40" y="38" font-size="17" font-weight="700" fill="#0f3550" text-anchor="start">Arquitetura em camadas</text>
+  <text x="40" y="58" font-size="12" font-weight="400" fill="#5b6b73" text-anchor="start">Cada requisição atravessa as camadas de cima para baixo; cada camada só conversa com a vizinha.</text>
+  <rect x="400" y="80" width="200" height="64" rx="10" fill="#0f3550" stroke="#0f3550" stroke-width="1.5"/>
+  <text x="500" y="109" font-size="14" font-weight="600" fill="#ffffff" text-anchor="middle">Navegador</text>
+  <text x="500" y="127" font-size="11" font-weight="400" fill="#c9dbe6" text-anchor="middle">HTML, CSS e JavaScript</text>
+  <line x1="500" y1="144" x2="500" y2="178" stroke="#5b6b73" stroke-width="1.6" marker-end="url(#seta)"/>
+  <rect x="482.6" y="142" width="34.8" height="16" fill="#ffffff"/>
+  <text x="500" y="154" font-size="11" font-weight="400" fill="#5b6b73" text-anchor="middle">HTTP</text>
+  <rect x="250" y="178" width="500" height="452" rx="10" fill="#fbfcfc" stroke="#0f3550" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="272" y="202" font-size="12" font-weight="600" fill="#0f3550" text-anchor="start">Aplicação Express (Node.js)</text>
+  <rect x="280" y="218" width="440" height="62" rx="10" fill="#ffffff" stroke="#c3ced4" stroke-width="1.5"/>
+  <text x="500" y="246" font-size="14" font-weight="600" fill="#231f20" text-anchor="middle">Rotas</text>
+  <text x="500" y="264" font-size="11" font-weight="400" fill="#5b6b73" text-anchor="middle">define URL, método e quem pode acessar</text>
+  <line x1="500" y1="280" x2="500" y2="302" stroke="#5b6b73" stroke-width="1.6" marker-end="url(#seta)"/>
+  <rect x="280" y="302" width="440" height="62" rx="10" fill="#ffffff" stroke="#c3ced4" stroke-width="1.5"/>
+  <text x="500" y="330" font-size="14" font-weight="600" fill="#231f20" text-anchor="middle">Middlewares</text>
+  <text x="500" y="348" font-size="11" font-weight="400" fill="#5b6b73" text-anchor="middle">sessão, perfil e tratamento de erros</text>
+  <line x1="500" y1="364" x2="500" y2="386" stroke="#5b6b73" stroke-width="1.6" marker-end="url(#seta)"/>
+  <rect x="280" y="386" width="440" height="62" rx="10" fill="#ffffff" stroke="#c3ced4" stroke-width="1.5"/>
+  <text x="500" y="414" font-size="14" font-weight="600" fill="#231f20" text-anchor="middle">Controladores</text>
+  <text x="500" y="432" font-size="11" font-weight="400" fill="#5b6b73" text-anchor="middle">lê a requisição e monta a resposta</text>
+  <line x1="500" y1="448" x2="500" y2="470" stroke="#5b6b73" stroke-width="1.6" marker-end="url(#seta)"/>
+  <rect x="280" y="470" width="440" height="62" rx="10" fill="#e9f7ef" stroke="#00874a" stroke-width="1.5"/>
+  <text x="500" y="498" font-size="14" font-weight="600" fill="#231f20" text-anchor="middle">Serviços</text>
+  <text x="500" y="516" font-size="11" font-weight="400" fill="#5b6b73" text-anchor="middle">regras de negócio (RN01 a RN13)</text>
+  <line x1="500" y1="532" x2="500" y2="554" stroke="#5b6b73" stroke-width="1.6" marker-end="url(#seta)"/>
+  <rect x="280" y="554" width="440" height="62" rx="10" fill="#ffffff" stroke="#c3ced4" stroke-width="1.5"/>
+  <text x="500" y="582" font-size="14" font-weight="600" fill="#231f20" text-anchor="middle">Repositórios</text>
+  <text x="500" y="600" font-size="11" font-weight="400" fill="#5b6b73" text-anchor="middle">SQL parametrizado, sem regra</text>
+  <line x1="500" y1="630" x2="500" y2="664" stroke="#5b6b73" stroke-width="1.6" marker-end="url(#seta)"/>
+  <rect x="485.7" y="628" width="28.6" height="16" fill="#ffffff"/>
+  <text x="500" y="640" font-size="11" font-weight="400" fill="#5b6b73" text-anchor="middle">SQL</text>
+  <rect x="370" y="664" width="260" height="70" rx="10" fill="#0f3550" stroke="#0f3550" stroke-width="1.5"/>
+  <text x="500" y="696" font-size="14" font-weight="600" fill="#ffffff" text-anchor="middle">PostgreSQL</text>
+  <text x="500" y="714" font-size="11" font-weight="400" fill="#c9dbe6" text-anchor="middle">schema.sql · seed.sql · vw_emprestimos</text>
+</svg>

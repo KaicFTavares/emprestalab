@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="580" viewBox="0 0 1000 580" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6b73"/>
+    </marker>
+    <marker id="seta-verde" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#00874a"/>
+    </marker>
+    <marker id="seta-vermelha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#a8342b"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="580" fill="#ffffff"/>
+  <text x="40" y="38" font-size="17" font-weight="700" fill="#0f3550" text-anchor="start">Como o sistema calcula disponibilidade (RN04)</text>
+  <text x="40" y="58" font-size="12" font-weight="400" fill="#5b6b73" text-anchor="start">Dois intervalos se sobrepõem quando o início de um é anterior ao fim do outro E o fim é posterior ao início do outro.</text>
+  <text x="40" y="100" font-size="13" font-weight="700" fill="#0f3550" text-anchor="start">Sobrepostos → concorrem pela mesma unidade</text>
+  <text x="120" y="128" font-size="11.5" font-weight="600" fill="#231f20" text-anchor="start">Empréstimo A  [12/01, 19/01)</text>
+  <rect x="120" y="136" width="400" height="30" rx="6" fill="#e7edf1" stroke="#9fb3bf" stroke-width="1.5"/>
+  <text x="560" y="190" font-size="11.5" font-weight="600" fill="#231f20" text-anchor="start">Empréstimo B  [16/01, 23/01)</text>
+  <rect x="320" y="198" width="400" height="30" rx="6" fill="#e7edf1" stroke="#9fb3bf" stroke-width="1.5"/>
+  <rect x="320" y="136" width="200" height="92" rx="4" fill="rgba(0,135,74,0.14)" stroke="#00874a" stroke-width="1.5"/>
+  <text x="420" y="250" font-size="11" font-weight="400" fill="#00874a" text-anchor="middle">trecho em conflito (16/01 a 19/01)</text>
+  <text x="40" y="300" font-size="13" font-weight="700" fill="#0f3550" text-anchor="start">Encostados → NÃO concorrem (comparação estrita)</text>
+  <text x="120" y="328" font-size="11.5" font-weight="600" fill="#231f20" text-anchor="start">A  [12/01, 17/01)</text>
+  <text x="420" y="328" font-size="11.5" font-weight="600" fill="#231f20" text-anchor="start">B  [17/01, 24/01)</text>
+  <rect x="120" y="336" width="300" height="30" rx="6" fill="#e9f7ef" stroke="#00874a" stroke-width="1.5"/>
+  <rect x="420" y="336" width="300" height="30" rx="6" fill="#e9f7ef" stroke="#00874a" stroke-width="1.5"/>
+  <line x1="420" y1="326" x2="420" y2="376" stroke="#00874a" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="420" y="394" font-size="11" font-weight="400" fill="#00874a" text-anchor="middle">17/01 é o dia da devolução e da retirada</text>
+  <rect x="40" y="424" width="920" height="132" rx="10" fill="#fbfcfc" stroke="#c3ced4" stroke-width="1.5"/>
+  <text x="60" y="452" font-size="12" font-weight="700" fill="#0f3550" text-anchor="start">A conta que o banco faz</text>
+  <text x="60" y="478" font-size="12" font-weight="400" fill="#231f20" text-anchor="start">comprometidas = COUNT(emprestimos</text>
+  <text x="76" y="498" font-size="12" font-weight="400" fill="#5b6b73" text-anchor="start">WHERE item_id = $1  AND status IN ('APROVADO', 'RETIRADO')</text>
+  <text x="76" y="518" font-size="12" font-weight="400" fill="#5b6b73" text-anchor="start">AND COALESCE(data_retirada, data_inicio_prevista) &lt; $2</text>
+  <text x="76" y="538" font-size="12" font-weight="400" fill="#5b6b73" text-anchor="start">AND data_prevista &gt; $3)</text>
+  <text x="640" y="508" font-size="12.5" font-weight="600" fill="#00874a" text-anchor="start">disponiveis =</text>
+  <text x="640" y="530" font-size="12.5" font-weight="600" fill="#00874a" text-anchor="start">quantidade_total − comprometidas</text>
+</svg>

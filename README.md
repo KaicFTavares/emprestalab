@@ -275,6 +275,8 @@ As decisões e alternativas descartadas estão registradas em [`docs/04-adrs.md`
 
 ## Documentação
 
+Índice completo: [`docs/README.md`](docs/README.md).
+
 - [Descoberta do problema](docs/00-descoberta.md)
 - [Proposta aprovada](docs/01-proposta.md) · [PDF em ABNT](docs/01-proposta-emprestalab.pdf)
 - [Requisitos e rastreabilidade](docs/02-requisitos.md)
@@ -285,6 +287,16 @@ As decisões e alternativas descartadas estão registradas em [`docs/04-adrs.md`
 - [Relatório técnico](docs/06-relatorio-tecnico.md) · [PDF](docs/06-relatorio-tecnico.pdf) · [DOCX](docs/06-relatorio-tecnico.docx)
 - [Roteiro de defesa](docs/07-roteiro-defesa.md)
 - [Manual de usuário](docs/08-manual-de-usuario.md)
+
+## Material de estudo
+
+Material complementar para aprender o sistema e defender o trabalho, com capturas reais, diagramas, exercícios e perguntas de banca:
+
+- [Índice e plano de estudo](docs/estudo/README.md)
+- [Manual do usuário — aluno e administrador](docs/estudo/01-manual-do-usuario.md)
+- [Manual técnico — o sistema por dentro](docs/estudo/02-manual-tecnico.md)
+- [40 exercícios com resposta comentada](docs/estudo/03-exercicios.md)
+- [34 perguntas da banca](docs/estudo/04-perguntas-da-banca.md)
 
 ## Publicação (GitHub + Vercel)
 

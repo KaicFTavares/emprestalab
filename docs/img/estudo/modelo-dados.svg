@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="740" viewBox="0 0 1000 740" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6b73"/>
+    </marker>
+    <marker id="seta-verde" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#00874a"/>
+    </marker>
+    <marker id="seta-vermelha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#a8342b"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="740" fill="#ffffff"/>
+  <text x="40" y="38" font-size="17" font-weight="700" fill="#0f3550" text-anchor="start">Modelo de dados</text>
+  <text x="40" y="58" font-size="12" font-weight="400" fill="#5b6b73" text-anchor="start">Seis tabelas. O empréstimo é o centro: liga um usuário a um item e guarda o histórico.</text>
+  <rect x="30" y="80" width="240" height="162" rx="10" fill="#ffffff" stroke="#c3ced4" stroke-width="1.5"/>
+  <path d="M 30 112 L 270 112" stroke="#c3ced4" stroke-width="1.5"/>
+  <path d="M 30 90 a 10 10 0 0 1 10 -10 L 260 80 a 10 10 0 0 1 10 10 L 270 112 L 30 112 Z" fill="#0f3550"/>
+  <text x="42" y="101" font-size="13" font-weight="700" fill="#ffffff" text-anchor="start">usuarios</text>
+  <text x="42" y="128" font-size="11.5" font-weight="600" fill="#0f3550" text-anchor="start">id PK</text>
+  <text x="42" y="148" font-size="11.5" font-weight="400" fill="#231f20" text-anchor="start">nome</text>
+  <text x="42" y="168" font-size="11.5" font-weight="400" fill="#231f20" text-anchor="start">cpf UNIQUE</text>
+  <text x="42" y="188" font-size="11.5" font-weight="400" fill="#231f20" text-anchor="start">senha_hash</text>
+  <text x="42" y="208" font-size="11.5" font-weight="400" fill="#231f20" text-anchor="start">perfil</text>
+  <text x="42" y="228" font-size="11.5" font-weight="400" fill="#231f20" text-anchor="start">criado_em</text>
+  <rect x="30" y="330" width="240" height="182" rx="10" fill="#ffffff" stroke="#c3ced4" stroke-width="1.5"/>
+  <path d="M 30 362 L 270 362" stroke="#c3ced4" stroke-width="1.5"/>
+  <path d="M 30 340 a 10 10 0 0 1 10 -10 L 260 330 a 10 10 0 0 1 10 10 L 270 362 L 30 362 Z" fill="#0f3550"/>
+  <text x="42" y="351" font-size="13" font-weight="700" fill="#ffffff" text-anchor="start">itens</text>
+  <text x="42" y="378" font-size="11.5" font-weight="600" fill="#0f3550" text-anchor="start">id PK</text>
+  <text x="42" y="398" font-size="11.5" font-weight="400" fill="#231f20" text-anchor="start">nome</text>
+  <text x="42" y="418" font-size="11.5" font-weight="600" fill="#0f3550" text-anchor="start">categoria_id FK</text>
+  <text x="42" y="438" font-size="11.5" font-weight="400" fill="#231f20" text-anchor="start">localizacao</text>
+  <text x="42" y="458" font-size="11.5" font-weight="400" fill="#231f20" text-anchor="start">quantidade_total</text>
+  <text x="42" y="478" font-size="11.5" font-weight="400" fill="#231f20" text-anchor="start">estado</text>
+  <text x="42" y="498" font-size="11.5" font-weight="400" fill="#231f20" text-anchor="start">ativo</text>
+  <rect x="30" y="560" width="240" height="102" rx="10" fill="#ffffff" stroke="#c3ced4" stroke-width="1.5"/>
+  <path d="M 30 592 L 270 592" stroke="#c3ced4" stroke-width="1.5"/>
+  <path d="M 30 570 a 10 10 0 0 1 10 -10 L 260 560 a 10 10 0 0 1 10 10 L 270 592 L 30 592 Z" fill="#0f3550"/>
+  <text x="42" y="581" font-size="13" font-weight="700" fill="#ffffff" text-anchor="start">categorias</text>
+  <text x="42" y="608" font-size="11.5" font-weight="600" fill="#0f3550" text-anchor="start">id PK</text>
+  <text x="42" y="628" font-size="11.5" font-weight="400" fill="#231f20" text-anchor="start">nome UNIQUE</text>
+  <text x="42" y="648" font-size="11.5" font-weight="400" fill="#231f20" text-anchor="start">descricao</text>
+  <rect x="400" y="250" width="260" height="242" rx="10" fill="#ffffff" stroke="#c3ced4" stroke-width="1.5"/>
+  <path d="M 400 282 L 660 282" stroke="#c3ced4" stroke-width="1.5"/>
+  <path d="M 400 260 a 10 10 0 0 1 10 -10 L 650 250 a 10 10 0 0 1 10 10 L 660 282 L 400 282 Z" fill="#0f3550"/>
+  <text x="412" y="271" font-size="13" font-weight="700" fill="#ffffff" text-anchor="start">emprestimos</text>
+  <text x="412" y="298" font-size="11.5" font-weight="600" fill="#0f3550" text-anchor="start">id PK</text>
+  <text x="412" y="318" font-size="11.5" font-weight="600" fill="#0f3550" text-anchor="start">usuario_id FK</text>
+  <text x="412" y="338" font-size="11.5" font-weight="600" fill="#0f3550" text-anchor="start">item_id FK</text>
+  <text x="412" y="358" font-size="11.5" font-weight="600" fill="#0f3550" text-anchor="start">aprovador_id FK</text>
+  <text x="412" y="378" font-size="11.5" font-weight="400" fill="#231f20" text-anchor="start">status</text>
+  <text x="412" y="398" font-size="11.5" font-weight="400" fill="#231f20" text-anchor="start">data_inicio_prevista</text>
+  <text x="412" y="418" font-size="11.5" font-weight="400" fill="#231f20" text-anchor="start">data_prevista</text>
+  <text x="412" y="438" font-size="11.5" font-weight="400" fill="#231f20" text-anchor="start">data_retirada</text>
+  <text x="412" y="458" font-size="11.5" font-weight="400" fill="#231f20" text-anchor="start">data_devolucao</text>
+  <text x="412" y="478" font-size="11.5" font-weight="400" fill="#231f20" text-anchor="start">estado_devolucao</text>
+  <rect x="740" y="250" width="230" height="162" rx="10" fill="#ffffff" stroke="#c3ced4" stroke-width="1.5"/>
+  <path d="M 740 282 L 970 282" stroke="#c3ced4" stroke-width="1.5"/>
+  <path d="M 740 260 a 10 10 0 0 1 10 -10 L 960 250 a 10 10 0 0 1 10 10 L 970 282 L 740 282 Z" fill="#0f3550"/>
+  <text x="752" y="271" font-size="13" font-weight="700" fill="#ffffff" text-anchor="start">notificacoes</text>
+  <text x="752" y="298" font-size="11.5" font-weight="600" fill="#0f3550" text-anchor="start">id PK</text>
+  <text x="752" y="318" font-size="11.5" font-weight="600" fill="#0f3550" text-anchor="start">usuario_id FK</text>
+  <text x="752" y="338" font-size="11.5" font-weight="600" fill="#0f3550" text-anchor="start">emprestimo_id FK</text>
+  <text x="752" y="358" font-size="11.5" font-weight="400" fill="#231f20" text-anchor="start">tipo</text>
+  <text x="752" y="378" font-size="11.5" font-weight="400" fill="#231f20" text-anchor="start">mensagem</text>
+  <text x="752" y="398" font-size="11.5" font-weight="400" fill="#231f20" text-anchor="start">lida</text>
+  <rect x="740" y="560" width="230" height="102" rx="10" fill="#ffffff" stroke="#c3ced4" stroke-width="1.5"/>
+  <path d="M 740 592 L 970 592" stroke="#c3ced4" stroke-width="1.5"/>
+  <path d="M 740 570 a 10 10 0 0 1 10 -10 L 960 560 a 10 10 0 0 1 10 10 L 970 592 L 740 592 Z" fill="#0f3550"/>
+  <text x="752" y="581" font-size="13" font-weight="700" fill="#ffffff" text-anchor="start">sessoes</text>
+  <text x="752" y="608" font-size="11.5" font-weight="600" fill="#0f3550" text-anchor="start">sid PK</text>
+  <text x="752" y="628" font-size="11.5" font-weight="400" fill="#231f20" text-anchor="start">sess</text>
+  <text x="752" y="648" font-size="11.5" font-weight="400" fill="#231f20" text-anchor="start">expire</text>
+  <line x1="270" y1="200" x2="400" y2="300" stroke="#5b6b73" stroke-width="1.6" marker-end="url(#seta)"/>
+  <rect x="320.7" y="231" width="28.6" height="16" fill="#ffffff"/>
+  <text x="335" y="243" font-size="11" font-weight="400" fill="#5b6b73" text-anchor="middle">1:N</text>
+  <line x1="270" y1="400" x2="400" y2="400" stroke="#5b6b73" stroke-width="1.6" marker-end="url(#seta)"/>
+  <rect x="320.7" y="381" width="28.6" height="16" fill="#ffffff"/>
+  <text x="335" y="393" font-size="11" font-weight="400" fill="#5b6b73" text-anchor="middle">1:N</text>
+  <line x1="150" y1="560" x2="150" y2="470" stroke="#5b6b73" stroke-width="1.6" marker-end="url(#seta)"/>
+  <rect x="135.7" y="496" width="28.6" height="16" fill="#ffffff"/>
+  <text x="150" y="508" font-size="11" font-weight="400" fill="#5b6b73" text-anchor="middle">1:N</text>
+  <line x1="660" y1="330" x2="740" y2="330" stroke="#5b6b73" stroke-width="1.6" marker-end="url(#seta)"/>
+  <rect x="685.7" y="311" width="28.6" height="16" fill="#ffffff"/>
+  <text x="700" y="323" font-size="11" font-weight="400" fill="#5b6b73" text-anchor="middle">1:N</text>
+  <path d="M 270 130 L 855 130 L 855 250" fill="none" stroke="#5b6b73" stroke-width="1.6" marker-end="url(#seta)"/>
+  <text x="863" y="122" font-size="11" font-weight="400" fill="#5b6b73" text-anchor="start">1:N</text>
+  <text x="740" y="700" font-size="11" font-weight="400" fill="#5b6b73" text-anchor="start">sessoes guarda a sessão HTTP (connect-pg-simple).</text>
+  <text x="740" y="716" font-size="11" font-weight="400" fill="#5b6b73" text-anchor="start">A view vw_emprestimos calcula atraso e dias restantes.</text>
+</svg>
