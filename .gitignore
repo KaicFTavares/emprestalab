@@ -9,6 +9,9 @@ coverage/
 tmp/
 dist/
 
+# Artefato intermediário do gerador de PDF (o PDF é versionado).
+docs/estudo/EmprestaLab-material-de-estudo.html
+
 .vercel/
 __pycache__/
 *.pyc

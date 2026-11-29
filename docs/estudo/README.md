@@ -4,6 +4,8 @@ Este material existe para uma coisa só: **fazer você entender o sistema a pont
 
 > **Como usar:** leia na ordem. Cada arquivo começa simples e termina avançado. Não pule os exercícios — eles são a parte que realmente fixa.
 
+> **PDF para leitura:** [EmprestaLab-material-de-estudo.pdf](EmprestaLab-material-de-estudo.pdf) — o material inteiro em um arquivo de 108 páginas, com capa, sumário clicável, imagens e marcadores de navegação.
+
 ---
 
 ## Os quatro arquivos
@@ -25,13 +27,13 @@ Se você tem uma semana, este é o recorte que funciona.
 |---|---|---|
 | 1 | Ler o manual do usuário inteiro e usar o sistema como aluno | 1h |
 | 2 | Usar o sistema como administrador e fazer os exercícios 1–10 | 1h |
-| 3 | Manual técnico, níveis 1 a 3 (visão geral, camadas, banco) | 1h30 |
-| 4 | Manual técnico, níveis 4 a 7 (sessão, autorização, disponibilidade, estados) | 1h30 |
-| 5 | Manual técnico, níveis 8 a 12 + exercícios 11–30 | 1h30 |
+| 3 | Manual técnico, níveis 1 a 5 (visão geral, entrada, rotas, serviços, banco) | 1h30 |
+| 4 | Manual técnico, níveis 6 a 10 (sessão, autorização, catálogo, disponibilidade, estados) | 1h30 |
+| 5 | Manual técnico, níveis 11 a 16 + exercícios 11–30 | 1h30 |
 | 6 | Perguntas da banca: responder em voz alta, sem olhar | 1h |
 | 7 | Ensaio da demonstração de 5 minutos, cronometrado, duas vezes | 40min |
 
-Se você tem só um dia: leia o capítulo **"As cinco ideias que sustentam o sistema"** (abaixo), depois as seções marcadas com ⭐ no manual técnico, e as 10 primeiras perguntas da banca.
+Se você tem só um dia: leia o capítulo **"As cinco ideias que sustentam o sistema"** (abaixo), depois os blocos **"Se te perguntarem"** do manual técnico e as 10 primeiras perguntas da banca (marcadas com ★).
 
 ---
 
@@ -98,5 +100,21 @@ Três coisas, sempre:
 3. **Você conhece os limites?** (o que não faz, o que quebraria em escala)
 
 Os manuais 01 e 02 cobrem 1 e 2. O 04 cobre 3 — e é o que separa "fiz um trabalho" de "entendi o que fiz".
+
+---
+
+## Como o PDF é gerado
+
+O PDF é uma consequência dos arquivos Markdown, não um documento editado à mão. Para regenerar depois de qualquer alteração:
+
+```bash
+python3 tools/gerar-pdf-estudo.py
+```
+
+O script usa `markdown` e `weasyprint`, monta capa e sumário e grava `EmprestaLab-material-de-estudo.pdf` nesta pasta. Se as bibliotecas não estiverem instaladas:
+
+```bash
+python3 -m pip install markdown weasyprint
+```
 
 Bons estudos.

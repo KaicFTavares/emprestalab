@@ -97,7 +97,9 @@ emprestalab/
     ├── benchmark-relatorio.mjs    geração do relatório de benchmark
     ├── contraste.mjs              contraste WCAG 2.1 AA
     ├── abnt.py                    conversão Markdown → DOCX/PDF em ABNT
-    └── diagramas.py               geração dos diagramas
+    ├── diagramas.py               geração dos diagramas
+    ├── gerar-diagramas.mjs        diagramas SVG do material de estudo
+    └── gerar-pdf-estudo.py        PDF do material de estudo
 ```
 
 O `db/schema.sql` contém o modelo relacional completo e é o artefato de banco exigido pela rubrica.
@@ -292,6 +294,7 @@ As decisões e alternativas descartadas estão registradas em [`docs/04-adrs.md`
 
 Material complementar para aprender o sistema e defender o trabalho, com capturas reais, diagramas, exercícios e perguntas de banca:
 
+- [PDF completo — 108 páginas](docs/estudo/EmprestaLab-material-de-estudo.pdf)
 - [Índice e plano de estudo](docs/estudo/README.md)
 - [Manual do usuário — aluno e administrador](docs/estudo/01-manual-do-usuario.md)
 - [Manual técnico — o sistema por dentro](docs/estudo/02-manual-tecnico.md)

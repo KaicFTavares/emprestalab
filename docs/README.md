@@ -36,6 +36,7 @@
 
 | Documento | Conteúdo |
 |---|---|
+| [PDF completo](estudo/EmprestaLab-material-de-estudo.pdf) | todo o material em 108 páginas, com capa, sumário e marcadores |
 | [Índice e plano de 7 dias](estudo/README.md) | como usar o material e as cinco ideias centrais |
 | [01 — Manual do usuário](estudo/01-manual-do-usuario.md) | cada tela, botão, mensagem de erro e roteiro de demonstração |
 | [02 — Manual técnico](estudo/02-manual-tecnico.md) | 16 níveis, das camadas ao deploy, com diagramas |
