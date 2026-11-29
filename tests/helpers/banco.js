@@ -12,7 +12,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const { Client } = require('pg');
 const { nomeBancoTeste, urlBancoTeste } = require('./ambiente');
-const { fecharPool } = require('../../src/config/db');
+const { consultar, fecharPool } = require('../../src/config/db');
 
 async function clienteDeManutencao() {
   const url = new URL(urlBancoTeste);
@@ -47,6 +47,13 @@ async function aplicarArquivo(cliente, nomeArquivo) {
 
 async function prepararBanco() {
   await garantirBanco();
+
+  // Guarda de segurança: se a URL for alterada por engano, abortamos antes
+  // de qualquer TRUNCATE ou escrita em um banco que não seja de teste.
+  const { rows } = await consultar('SELECT current_database() AS banco');
+  if (!rows[0].banco.includes('test')) {
+    throw new Error(`A suíte recusou operar no banco ${rows[0].banco}.`);
+  }
 
   const cliente = new Client({ connectionString: urlBancoTeste });
   await cliente.connect();

@@ -1,63 +1,116 @@
 # EmprestaLab
 
-Sistema web de gestão de empréstimos de componentes e equipamentos de laboratório do
-ICET/UFAM. Responde a três perguntas que hoje só se resolvem informalmente: **o item
-existe? onde está? está disponível no período que eu preciso?**
+Sistema web de gestão de empréstimos de componentes e equipamentos de laboratório do ICET/UFAM. Responde a três perguntas que hoje só se resolvem informalmente: **o item existe? onde está? está disponível no período que eu preciso?**
 
-Trabalho final da disciplina de Programação Web — Prof. Antônio Alberto —
-Kaic Fernandes Tavares (22351495).
+Trabalho final da disciplina de Programação Web — Prof. Antônio Alberto
+
+**Kaic Fernandes Tavares (22351495)**
+
+## Visão geral
+
+O EmprestaLab possui:
+
+- vitrine pública do catálogo, sem login;
+- cadastro, login, logout e sessão persistida no PostgreSQL;
+- catálogo autenticado com busca, filtros e paginação;
+- disponibilidade calculada por período, linha do tempo e próxima data livre;
+- fluxo de solicitação, aprovação, recusa, retirada, devolução e cancelamento;
+- bloqueio de novas solicitações para aluno em atraso;
+- notificações internas com polling de 30 segundos;
+- administração de itens e categorias;
+- painel com indicadores, itens mais usados e lista de atrasos;
+- etiqueta QR exclusiva do perfil administrador;
+- testes de integração, benchmark e verificação de contraste.
 
 ## Stack
 
 | Camada | Tecnologia |
 |---|---|
-| Front-end | HTML5 semântico, CSS3 (design system próprio) e JavaScript ES6 com Fetch API |
+| Front-end | HTML5 semântico, CSS3 com design system próprio, tipografia Inter auto-hospedada e JavaScript ES6 com Fetch API |
 | Back-end | Node.js 20+ com Express 4 |
 | Banco | PostgreSQL 16 com driver `pg` |
-| Autenticação | `express-session` com sessões no PostgreSQL + `bcrypt` |
+| Autenticação | `express-session` + `connect-pg-simple` + `bcryptjs` |
 | Testes | `node:test` + `supertest` |
+| Medição | script automatizado com percentis p50/p95/p99 |
+
+Não há framework de front-end, ORM, upload de arquivos ou serviço externo. O JavaScript conversa diretamente com o DOM e com a API, conforme a disciplina.
+
+## Arquitetura
+
+```text
+Navegador (HTML/CSS/JavaScript)
+            │ HTTP/JSON
+            ▼
+Routes → Middlewares → Controllers → Services → Repositories → PostgreSQL
+```
+
+A regra de dependência é sempre `routes → controllers → services → repositories → banco`. Regras de negócio ficam nos services; SQL parametrizado fica nos repositories; controllers apenas traduzem HTTP.
 
 ## Estrutura
 
-```
+```text
 emprestalab/
 ├── db/
-│   ├── schema.sql              tabelas, restrições, índices e view de empréstimos
-│   └── seed.sql                dados de exemplo (idempotente)
+│   ├── schema.sql                 tabelas, restrições, índices e view
+│   └── seed.sql                   dados de demonstração relativos a CURRENT_DATE
 ├── docs/
-│   ├── 00-descoberta.md        problema, personas, concorrência e decisões
-│   ├── 01-proposta.md          proposta aprovada (fonte do PDF ABNT)
-│   ├── 02-requisitos.md        RF, RNF, regras de negócio e casos de uso
-│   ├── 03-api.md               especificação das rotas
-│   ├── 04-adrs.md              decisões de arquitetura registradas
-│   └── img/                    diagramas (DER, modelo relacional, arquitetura)
-├── public/                     HTML, CSS e JavaScript do cliente
+│   ├── 00-descoberta.md           problema, personas, alternativas e decisões
+│   ├── 01-proposta.md             proposta aprovada
+│   ├── 01-proposta-emprestalab.pdf
+│   ├── 02-requisitos.md           RN, RF, RNF, casos de uso e rastreabilidade
+│   ├── 03-api.md                  contrato atual da API
+│   ├── 04-adrs.md                 decisões de arquitetura
+│   ├── 05-matriz-de-testes.md     cobertura e evidências de verificação
+│   ├── 06-relatorio-tecnico.md    relatório técnico em ABNT
+│   ├── 06-relatorio-tecnico.pdf   relatório final paginado
+│   ├── 06-relatorio-tecnico.docx  relatório final editável
+│   ├── 07-roteiro-defesa.md       roteiro de defesa e arguição
+│   ├── 08-manual-de-usuario.md    manual de uso e funcionamento do sistema
+│   ├── benchmark-rnf01.md         relatório reproduzível de desempenho
+│   └── img/                       DER, modelo relacional e arquitetura
+├── public/
+│   ├── *.html                     sete páginas separadas por fluxo
+│   ├── css/                       design system dividido por responsabilidade
+│   ├── fonts/                     Inter em WOFF2, servida pelo próprio projeto
+│   └── js/                        módulos próprios do navegador
+├── api/
+│   └── index.js                   entrada serverless da Vercel
+├── vercel.json                    rotas e empacotamento da publicação
 ├── scripts/
-│   └── init-db.js              cria o banco e aplica schema + seed
+│   ├── init-db.js                 banco de demonstração
+│   └── init-test-db.js            banco de teste estável
 ├── src/
-│   ├── config/                 ambiente, pool de conexões e sessão
-│   ├── controllers/            recebem a requisição e devolvem a resposta
-│   ├── middlewares/             autenticação, autorização e tratamento de erros
-│   ├── repositories/           acesso ao banco (SQL parametrizado)
-│   ├── routes/                 mapa de rotas da API
-│   ├── services/               regras de negócio
-│   ├── utils/                  validação e erros
-│   ├── app.js                  montagem do Express
-│   └── server.js               inicialização e encerramento ordenado
-└── tests/                      testes de integração
+│   ├── config/                    ambiente, pool PostgreSQL e sessão
+│   ├── controllers/               tradução entre HTTP e serviços
+│   ├── middlewares/               autenticação, autorização e erros
+│   ├── repositories/              SQL parametrizado
+│   ├── routes/                    mapa das rotas da API
+│   ├── services/                  regras de negócio
+│   ├── utils/                     validação, erros e paginação
+│   ├── app.js                     montagem do Express
+│   └── server.js                  inicialização e encerramento ordenado
+├── tests/                         22 testes de integração
+└── tools/
+    ├── benchmark.mjs              medição do RNF01
+    ├── benchmark-relatorio.mjs    geração do relatório de benchmark
+    ├── contraste.mjs              contraste WCAG 2.1 AA
+    ├── abnt.py                    conversão Markdown → DOCX/PDF em ABNT
+    └── diagramas.py               geração dos diagramas
 ```
 
-A regra de dependência é sempre a mesma: `routes → controllers → services →
-repositories → banco`. Nenhuma camada de cima é importada por uma de baixo.
+O `db/schema.sql` contém o modelo relacional completo e é o artefato de banco exigido pela rubrica.
 
 ## Requisitos
 
-- Node.js 20 ou superior
-- PostgreSQL 16 (serviço local na porta 5432)
+- Node.js 20 ou superior;
+- PostgreSQL 16, local na porta 5432;
+- npm 10 ou superior, incluído com o Node.js.
 
 ## Instalação
 
-### 1. Instalar o PostgreSQL (Ubuntu/Debian)
+### 1. Preparar o PostgreSQL
+
+Ubuntu/Debian:
 
 ```bash
 sudo apt update
@@ -66,52 +119,52 @@ sudo systemctl enable --now postgresql
 sudo -u postgres psql -c "ALTER USER postgres PASSWORD 'postgres';"
 ```
 
-Confirme com `psql --version` e `systemctl is-active postgresql`.
-
 ### 2. Instalar as dependências e configurar o ambiente
 
 ```bash
+cd emprestalab
 npm install
 cp .env.example .env
 ```
 
-Edite o `.env` e ajuste:
+Edite `.env`:
 
 ```ini
 DATABASE_URL=postgres://postgres:postgres@localhost:5432/emprestalab
-SEGREDO_SESSAO=<valor aleatório gerado no passo abaixo>
+SEGREDO_SESSAO=<valor aleatório>
 PORT=3000
 NODE_ENV=development
 ```
 
-Gere o segredo com:
+Gere um segredo com:
 
 ```bash
 node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ```
 
-### 3. Criar o banco, aplicar o esquema e carregar os dados de exemplo
+O arquivo `.env` está no `.gitignore` e não deve ser publicado.
+
+### 3. Criar e carregar o banco
 
 ```bash
 npm run db:init
 ```
 
-O script cria o banco `emprestalab` se ele não existir, aplica `db/schema.sql` e
-`db/seed.sql` na mesma `DATABASE_URL` usada pela aplicação.
+O script cria `emprestalab` quando necessário, aplica `db/schema.sql` e `db/seed.sql` e ajusta o fuso do banco para `America/Manaus`.
 
-Para aplicar manualmente:
+Para restaurar a demonstração antes da apresentação:
 
 ```bash
-createdb emprestalab
-psql -d emprestalab -f db/schema.sql
-psql -d emprestalab -f db/seed.sql
+npm run db:reset
 ```
+
+O `db:reset` é destrutivo e só aceita os bancos locais `emprestalab` ou com sufixo `_demo`. O seed é idempotente e usa `CURRENT_DATE`, portanto os exemplos continuam coerentes na data da apresentação.
 
 ### 4. Executar
 
 ```bash
-npm start      # produção local
-npm run dev    # recarrega ao salvar arquivos
+npm start      # servidor local
+npm run dev    # servidor com recarga ao salvar
 ```
 
 Acesse <http://localhost:3000>.
@@ -124,9 +177,43 @@ Acesse <http://localhost:3000>.
 | Aluno | `ana@emprestalab.test` | `Aluno@2026` |
 | Aluno | `carlos@emprestalab.test` | `Aluno@2026` |
 
-Os dados de exemplo incluem um empréstimo atrasado, um no prazo, uma solicitação
-pendente e uma devolução no histórico, com datas relativas ao dia da execução — a
-demonstração funciona em qualquer data.
+O seed inclui item sem unidades, solicitação pendente, empréstimo em uso, empréstimo atrasado e histórico de devolução.
+
+## Verificação
+
+### Testes automatizados
+
+```bash
+npm test
+```
+
+Resultado da última execução: **22 testes, 22 aprovados, 0 falhas**.
+
+A suíte cria um banco temporário `emprestalab_test_<pid>` e o remove ao final. Ela nunca opera no banco `emprestalab`: o nome é validado e uma guarda consulta `current_database()` antes de qualquer `TRUNCATE`.
+
+Para deixar um banco de teste estável disponível para inspeção manual:
+
+```bash
+npm run db:test:init
+```
+
+### Benchmark — RNF01
+
+```bash
+npm run benchmark
+```
+
+Metodologia: 500 itens, 50 combinações de filtros, 20 aquecimentos e 200 medições. O script informa p50, p95 e p99 e grava `docs/benchmark-rnf01.md`. A última medição local aprovou a meta de p95 < 500 ms; o relatório registra a limitação de não representar produção em nuvem.
+
+### Contraste — RNF07
+
+```bash
+npm run test:contrast
+```
+
+Verifica os pares de texto e fundo contra WCAG 2.1 AA. Resultado da última execução: **17/17 pares aprovados**.
+
+A matriz completa está em [`docs/05-matriz-de-testes.md`](docs/05-matriz-de-testes.md).
 
 ## Scripts
 
@@ -134,27 +221,140 @@ demonstração funciona em qualquer data.
 |---|---|
 | `npm start` | inicia o servidor |
 | `npm run dev` | inicia com recarga automática |
-| `npm run db:init` | cria o banco e aplica `schema.sql` + `seed.sql` |
-| `npm test` | executa os testes de integração |
+| `npm run db:init` | cria o banco e completa o seed sem apagar dados existentes |
+| `npm run db:reset` | restaura o baseline local de demonstração (comando destrutivo) |
+| `npm run db:test:init` | cria/recarrega `emprestalab_test` |
+| `npm test` | executa a suíte de integração |
+| `npm run benchmark` | mede a latência do catálogo |
+| `npm run test:contrast` | verifica contraste WCAG |
+
+## Páginas e permissões
+
+| Página | Visitante | Aluno | Administrador |
+|---|:---:|:---:|:---:|
+| `index.html` | ✓ | ✓ | ✓ |
+| `login.html` | ✓ | ✓ | ✓ |
+| `catalogo.html` | — | ✓ | ✓ |
+| `item.html?id=` | — | ✓ | ✓ |
+| `meus-emprestimos.html` | — | ✓ | ✓ |
+| `admin.html` | — | — | ✓ |
+| `painel.html` | — | — | ✓ |
+
+A interface esconde ações conforme o perfil, mas a autorização real é sempre repetida no servidor por `exigirLogin` e `exigirAdmin`.
+
+## API
+
+A especificação completa está em [`docs/03-api.md`](docs/03-api.md). O endpoint raiz `GET /api` identifica a aplicação. Todas as rotas de escrita usam JSON; o QR code retorna PNG.
+
+Exemplo:
+
+```bash
+curl -c /tmp/emprestalab.cookies \
+  -H 'Content-Type: application/json' \
+  -d '{"email":"admin@emprestalab.test","senha":"Admin@2026"}' \
+  http://localhost:3000/api/auth/login
+
+curl -b /tmp/emprestalab.cookies \
+  http://localhost:3000/api/painel/resumo
+```
+
+## Decisões de arquitetura
+
+As decisões e alternativas descartadas estão registradas em [`docs/04-adrs.md`](docs/04-adrs.md). Os pontos centrais são:
+
+- `data_inicio_prevista` separa a reserva da retirada efetiva;
+- intervalos semiabertos implementam a RN04;
+- sessões ficam no PostgreSQL;
+- páginas separadas evitam o estado global de uma SPA;
+- regras de negócio ficam nos services;
+- Node.js e PostgreSQL usam `America/Manaus`;
+- testes e benchmark usam banco temporário isolado;
+- front-end e CSS foram modularizados por responsabilidade.
 
 ## Documentação
 
 - [Descoberta do problema](docs/00-descoberta.md)
 - [Proposta aprovada](docs/01-proposta.md) · [PDF em ABNT](docs/01-proposta-emprestalab.pdf)
-- [Requisitos, regras de negócio e casos de uso](docs/02-requisitos.md)
+- [Requisitos e rastreabilidade](docs/02-requisitos.md)
 - [Especificação da API](docs/03-api.md)
-- [Decisões de arquitetura (ADRs)](docs/04-adrs.md)
+- [ADRs](docs/04-adrs.md)
+- [Matriz de testes](docs/05-matriz-de-testes.md)
+- [Benchmark do RNF01](docs/benchmark-rnf01.md)
+- [Relatório técnico](docs/06-relatorio-tecnico.md) · [PDF](docs/06-relatorio-tecnico.pdf) · [DOCX](docs/06-relatorio-tecnico.docx)
+- [Roteiro de defesa](docs/07-roteiro-defesa.md)
+- [Manual de usuário](docs/08-manual-de-usuario.md)
+
+## Publicação (GitHub + Vercel)
+
+O projeto usa commits pequenos por responsabilidade. Antes de publicar:
+
+```bash
+git status
+git log --oneline --decorate --graph
+```
+
+Crie um repositório vazio no GitHub, adicione o remoto e publique:
+
+```bash
+git remote add origin https://github.com/<usuario>/emprestalab.git
+git push -u origin master
+```
+
+Não publique `.env`, credenciais reais ou dados pessoais. O `schema.sql`, o `seed.sql`, o README, os diagramas, a matriz de testes e o histórico de commits são parte da entrega.
+
+### Vercel
+
+O arquivo `vercel.json` encaminha páginas e API para `api/index.js`, que exporta
+o mesmo app Express usado localmente. Como o Express serve `public/`, a
+publicação mantém HTML, CSS, JavaScript, fontes e imagens no mesmo domínio.
+
+A Vercel não hospeda PostgreSQL. Antes do primeiro deploy, crie um banco
+gratuito no Neon, Supabase ou Vercel Postgres e aplique o schema nele:
+
+```bash
+DATABASE_URL='postgres://usuario:senha@host/banco?sslmode=require' npm run db:init
+```
+
+No painel da Vercel, importe o repositório do GitHub e cadastre as variáveis:
+
+| Variável | Valor |
+|---|---|
+| `DATABASE_URL` | string de conexão do PostgreSQL hospedado, com SSL |
+| `SEGREDO_SESSAO` | valor aleatório de 64 caracteres hexadecimais |
+| `NODE_ENV` | `production` |
+
+Gere o segredo com:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
+O preset de framework pode ficar em **Other**. O `vercel.json` já define a
+função serverless e inclui `public/` no pacote. Depois do deploy, a mesma
+`DATABASE_URL` usada no `db:init` deve estar disponível em Production,
+Preview e Development.
+
+Para publicar pela CLI:
+
+```bash
+npx vercel          # primeiro deploy e vínculo do projeto
+npx vercel --prod   # deploy de produção
+```
 
 ## Status
 
 | Bloco | Situação |
 |---|---|
-| Requisitos e especificação da API | concluído |
-| Banco de dados e autenticação | concluído |
-| Catálogo de itens e categorias | em andamento |
-| Fluxo de empréstimos | pendente |
-| Painel, notificações, vitrine e QR code | pendente |
-| Testes, relatório e apresentação | pendente |
+| Descoberta, proposta e requisitos | concluído |
+| Banco, seed e autenticação | concluído |
+| API de itens, categorias e empréstimos | concluído |
+| Front-end dos sete fluxos | concluído |
+| Administração, painel, vitrine, QR e notificações | concluído |
+| Testes automatizados e banco isolado | concluído |
+| Benchmark e contraste | concluído |
+| Tipografia própria e layout responsivo | concluído |
+| Configuração de publicação (GitHub + Vercel) | concluído |
+| Relatório técnico e roteiro de defesa | concluído |
 
 ## Licença
 

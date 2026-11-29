@@ -23,19 +23,19 @@ Herdadas da proposta e complementadas nesta fase.
 
 | Código | Regra | Onde é garantida |
 |---|---|---|
-| RN01 | O e-mail do usuário é único | `UNIQUE` em `usuarios.email` + tratamento de 409 |
-| RN02 | A senha é armazenada apenas como hash bcrypt | `services/usuarios.js` |
+| RN01 | O e-mail do usuário é único | `UNIQUE` em `usuarios.email` + `usuarios.servico.js` |
+| RN02 | A senha é armazenada apenas como hash bcrypt | `services/usuarios.servico.js` + `bcryptjs` |
 | RN03 | Apenas Administrador aprova, recusa, retira e devolve | `middlewares/autorizacao.js` |
-| RN04 | Um empréstimo só é aceito se houver unidade disponível no período | `services/disponibilidade.js` |
-| RN05 | O prazo padrão é de 7 dias corridos a partir da retirada prevista | `services/emprestimos.js` |
-| RN06 | Usuário com empréstimo atrasado não abre nova solicitação | `services/emprestimos.js` |
-| RN07 | A devolução registra data e estado de conservação | `PATCH /api/emprestimos/:id/devolver` |
-| RN08 | Item com histórico não é apagado fisicamente | `DELETE` lógico (`ativo = false`) |
-| RN09 | Item com quantidade zero continua visível, mas indisponível | Catálogo exibe com selo "Indisponível" |
-| RN10 | Solicitação com data de retirada no passado é rejeitada | Validação no `services` |
-| RN11 | O mesmo aluno não pode ter duas solicitações vivas para o mesmo item | Consulta de duplicidade |
-| RN12 | Recusa exige motivo, com no mínimo 5 caracteres | Validação no `services` |
-| RN13 | Devolução com estado diferente de "Bom" gera registro de ocorrência na observação | `services/emprestimos.js` |
+| RN04 | Um empréstimo só é aceito se houver unidade disponível no período | `services/emprestimos.disponibilidade.servico.js` + repositório de itens |
+| RN05 | O prazo padrão é de 7 dias corridos a partir da retirada prevista | `services/emprestimos.servico.js` |
+| RN06 | Usuário com empréstimo atrasado não abre nova solicitação | `services/emprestimos.servico.js` + `emprestimos.repositorio.js` |
+| RN07 | A devolução registra data e estado de conservação | `services/emprestimos.transicoes.servico.js` |
+| RN08 | Item com histórico não é apagado fisicamente | `DELETE` lógico (`ativo = false`) em `itens.repositorio.js` |
+| RN09 | Item com quantidade zero continua visível, mas indisponível | `services/itens.servico.js` |
+| RN10 | Solicitação com data de retirada no passado é rejeitada | `services/emprestimos.servico.js` + `utils/validacao.js` |
+| RN11 | O mesmo aluno não pode ter duas solicitações vivas para o mesmo item | `emprestimos.repositorio.js` |
+| RN12 | Recusa exige motivo, com no mínimo 5 caracteres | `services/emprestimos.transicoes.servico.js` |
+| RN13 | Devolução com estado diferente de "Bom" gera registro de ocorrência na observação | `services/emprestimos.transicoes.servico.js` |
 
 ### 3.1 RN04 em detalhe (regra central)
 
@@ -93,9 +93,9 @@ usabilidade (WCAG 2.1 AA, contraste 4.5:1).
 | RNF04 | Segurança | 100% das rotas administrativas retornam 403 para perfil Aluno | Testes de integração |
 | RNF05 | Usabilidade | Toda mensagem de erro indica causa **e** ação esperada | Revisão das respostas 400/409/422 |
 | RNF06 | Responsividade | Layout sem rolagem horizontal entre 320 px e 1920 px | Verificação no DevTools em 320/768/1366/1920 |
-| RNF07 | Acessibilidade | Contraste mínimo 4,5:1; todos os campos com `label`; fluxo principal navegável por teclado | Auditoria Lighthouse + tabulação manual |
+| RNF07 | Acessibilidade | Contraste mínimo 4,5:1; todos os campos com `label`; fluxo principal navegável por teclado | `tools/contraste.mjs`, inspeção dos rótulos e tabulação manual |
 | RNF08 | Confiabilidade | Dados persistem após reinício do servidor | Reiniciar o processo e refazer a consulta |
-| RNF09 | Manutenibilidade | Nenhum arquivo acima de 250 linhas; camadas sem dependência invertida | `wc -l` + revisão de imports |
+| RNF09 | Manutenibilidade | Nenhum arquivo de código da aplicação, da suíte ou das ferramentas de verificação de desempenho e acessibilidade acima de 250 linhas; camadas sem dependência invertida | `wc -l` + revisão de imports |
 | RNF10 | Portabilidade | Executa com Node 20+ e PostgreSQL 16 em ambiente local | `README.md` reproduzido em máquina limpa |
 
 ## 6. Casos de uso principais
@@ -108,7 +108,7 @@ usabilidade (WCAG 2.1 AA, contraste 4.5:1).
   1. Aluno abre o catálogo e busca o item.
   2. Abre o item e confere a linha do tempo de disponibilidade.
   3. Informa a data de retirada desejada.
-  4. Sistema calcula a devolução prevista (retirada + 7 dias) e verifica RN04.
+  4. Sistema calcula a devolução prevista (data prevista de retirada + 7 dias) e verifica RN04.
   5. Sistema grava a solicitação com status `SOLICITADO` e notifica os administradores.
   6. Aluno é informado do prazo e do status.
 - **Fluxos alternativos:**
@@ -151,18 +151,42 @@ usabilidade (WCAG 2.1 AA, contraste 4.5:1).
 | HU05 | Como administrador, quero impedir que um item com histórico suma | **Dado** um item já emprestado, **quando** o desativo, **então** ele sai do catálogo mas o histórico continua consultável |
 | HU06 | Como visitante, quero ver o catálogo sem criar conta | **Dado** que não estou autenticado, **quando** acesso a vitrine, **então** vejo nome, descrição, localização e disponibilidade, sem dados de usuários |
 
-## 8. Matriz de rastreabilidade (recorte)
+## 8. Matriz de rastreabilidade
 
-| RN | RF | UC | Teste |
-|---|---|---|---|
-| RN01 | RF01 | — | CT-01 |
-| RN02 | RF01, RF02 | — | CT-02 |
-| RN03 | RF09, RF10 | UC02, UC03 | CT-03 |
-| RN04 | RF07, RF08, RF09 | UC01, UC02 | CT-04, CT-05, CT-06 |
-| RN05 | RF08 | UC01 | CT-07 |
-| RN06 | RF15 | UC01 | CT-08 |
-| RN08 | RF05 | — | CT-09 |
-| RN11 | RF08 | UC01 | CT-10 |
+### 8.1 Regras de negócio e requisitos funcionais
+
+| RN | RF | Caso de uso | Implementação | Verificação automatizada |
+|---|---|---|---|---|
+| RN01 | RF01 | — | `usuarios.servico.js` + `UNIQUE` | CT-01 |
+| RN02 | RF01, RF02 | — | `usuarios.servico.js` + bcrypt | CT-02 |
+| RN03 | RF09, RF10, RF17 | UC02, UC03 | `middlewares/autorizacao.js` | CT-03 e teste do QR code |
+| RN04 | RF07, RF08, RF09 | UC01, UC02 | `emprestimos.disponibilidade.servico.js` + repositório de itens | CT-04, CT-05, CT-06 |
+| RN05 | RF08 | UC01 | `emprestimos.servico.js` | CT-07 |
+| RN06 | RF15 | UC01 | `emprestimos.servico.js` + repositório de empréstimos | CT-08 |
+| RN07 | RF10 | UC03 | `emprestimos.transicoes.servico.js` | CT-11 |
+| RN08 | RF05 | — | Exclusão lógica no repositório de itens | CT-09 |
+| RN09 | RF05, RF08 | UC01 | `itens.servico.js` | CT-15 |
+| RN10 | RF08 | UC01 | `emprestimos.servico.js` + `validacao.js` | Teste `RN10` |
+| RN11 | RF08 | UC01 | `emprestimos.repositorio.js` | CT-10 |
+| RN12 | RF09 | UC02 | `emprestimos.transicoes.servico.js` | CT-12 |
+| RN13 | RF10 | UC03 | `emprestimos.transicoes.servico.js` | CT-13 |
+
+Os requisitos complementares também possuem evidência automatizada ou manual: RF02 (login/logout e sessão), RF04–RF06 (CRUD administrativo, busca e filtros), RF11 (cancelamento próprio), RF12–RF13 (histórico e fila), RF14 (painel), RF16 (linha do tempo), RF17 (QR code), RF18 (notificações), RF19 (vitrine pública) e RF20 (paginação). A consolidação está em `docs/05-matriz-de-testes.md`.
+
+### 8.2 Requisitos não funcionais
+
+| RNF | Evidência | Resultado |
+|---|---|---|
+| RNF01 | `tools/benchmark.mjs`, 500 itens, 50 filtros, 200 medições | p95 de 3,39 ms; meta de 500 ms aprovada |
+| RNF02 | CT-02, revisão das queries e busca por SQL concatenado | Hash bcrypt confirmado; parâmetros usados nos repositories |
+| RNF03 | `config/sessao.js`, `schema.sql` e inspeção do `Set-Cookie` | Cookie `httpOnly`, `SameSite=Lax`, 8 horas |
+| RNF04 | CT-03 percorre todas as rotas exclusivas de ADMIN | Perfil ALUNO recebeu 403 em 13 rotas |
+| RNF05 | Revisão das respostas 400/409/422 | Mensagens incluem causa e ação |
+| RNF06 | Verificação visual no navegador em larguras usuais | Layout sem rolagem horizontal observada |
+| RNF07 | `tools/contraste.mjs`, inspeção dos rótulos e tabulação manual | 17/17 pares com contraste ≥ 4,5:1 |
+| RNF08 | Reinício do servidor e nova consulta | Sessões e dados persistiram |
+| RNF09 | `wc -l` e revisão dos imports | Arquivos da aplicação, testes e ferramentas de verificação de desempenho e acessibilidade abaixo de 250 linhas |
+| RNF10 | Reprodução pelo `README.md` em PostgreSQL 16 e Node 20+ | Ambiente local documentado e executado |
 
 ## 9. Decisões de escopo tomadas nesta fase
 

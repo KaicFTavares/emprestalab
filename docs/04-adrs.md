@@ -28,9 +28,11 @@ período ocupado. O fim continua sendo `data_prevista`.
 2. *Sobrescrever `data_retirada` na aprovação.* Perde a informação de quando a retirada
    ocorreu de fato, necessária para calcular atraso e histórico.
 
-**Consequências.** Uma coluna a mais, uma restrição (`data_retirada >= data_inicio_prevista`)
-e um `COALESCE` na consulta. Em troca, a regra central do domínio funciona nos três estados
-que importam: solicitado, aprovado e retirado.
+**Consequências.** Uma coluna a mais, a restrição `data_retirada >= data_solicitacao`
+e um `COALESCE` na consulta. A restrição compara a retirada efetiva com a data do
+pedido, e não com a data prevista, porque o item pode ser retirado antes do dia
+combinado. Em troca, a regra central do domínio funciona nos três estados que
+importam: solicitado, aprovado e retirado.
 
 ---
 
@@ -63,8 +65,9 @@ automaticamente na primeira execução; a demo fica estável.
 sete fluxos distintos, com públicos diferentes.
 
 **Decisão.** Uma página HTML por fluxo (`login`, `catalogo`, `item`, `meus-emprestimos`,
-`admin`, `painel`, `vitrine`), com JavaScript próprio por página e um módulo compartilhado
-(`public/js/comum.js`) para sessão, mensagens e navegação.
+`admin`, `painel`, `vitrine`), com JavaScript próprio por página. O código compartilhado
+foi separado por responsabilidade: `comum.js` contém cliente HTTP, DOM e formatação;
+`navegacao.js` contém sessão e cabeçalho; `notificacoes.js` contém sino, polling e rodapé.
 
 **Alternativas descartadas.** SPA com roteador manual: concentraria todo o estado em um
 único arquivo, dificultaria explicar cada trecho na arguição e não acrescentaria nada em
@@ -125,3 +128,31 @@ um `America/Itacoatiara`.
 
 **Consequências.** O comportamento do sistema é o mesmo na máquina de desenvolvimento, no
 laboratório e em um servidor na nuvem. Nenhuma data de negócio depende do fuso da máquina.
+
+---
+
+## ADR-006 — Modularizar o JavaScript do navegador por responsabilidade
+
+**Data:** 21/11/2026
+**Status:** aceito
+
+**Contexto.** A primeira versão concentrava sessão, navegação, notificações e regras de apresentação em `comum.js`, enquanto `admin.js` e `item.js` ultrapassavam 250 linhas. Arquivos grandes dificultavam a revisão e aumentavam o risco de conflito entre variáveis globais.
+
+**Decisão.** Dividir o front-end em módulos sem framework, carregados em ordem explícita: `comum.js` para infraestrutura do navegador; `navegacao.js` para sessão e cabeçalho; `notificacoes.js` para avisos; `admin-dialogo.js`, `admin-fila.js` e `admin-itens.js` para a administração; `item.js` e `item-timeline.js` para o detalhe. O CSS foi separado nos mesmos grupos de responsabilidade.
+
+**Alternativas descartadas.** Um framework com modules ES: adicionaria uma dependência e uma etapa de build, contrariando o requisito de JavaScript próprio. Um único bundle: dificultaria a leitura individual dos arquivos defendidos na arguição.
+
+**Consequências.** Cada arquivo tem propósito e tamanho rastreável. A ordem dos `<script>` é parte explícita do HTML e deve ser preservada.
+
+---
+
+## ADR-007 — Isolar testes e benchmark em banco PostgreSQL temporário
+
+**Data:** 21/11/2026
+**Status:** aceito
+
+**Contexto.** A suíte precisa executar `TRUNCATE`, inserções e verificações de hash, enquanto a demonstração usa o banco `emprestalab`. Executar ambos contra o mesmo banco tornaria a demonstração imprevisível e poderia apagar dados da apresentação.
+
+**Decisão.** O helper de ambiente redireciona `DATABASE_URL` para `emprestalab_test_<pid>` antes de carregar a aplicação. O nome é validado, precisa conter `test`, e uma segunda guarda consulta `current_database()` antes de qualquer `TRUNCATE`. O banco é removido ao final. O benchmark usa o mesmo isolamento e uma carga sintética de 500 itens.
+
+**Consequências.** Testes e benchmark são reproduzíveis e não alteram o banco de demonstração. O preço é o custo de criar e descartar um banco por execução. A medição continua sendo local: não representa latência de produção em nuvem.

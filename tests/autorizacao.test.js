@@ -8,13 +8,22 @@ const { prepararBanco, descartarBanco } = require('./helpers/banco');
 before(prepararBanco);
 after(descartarBanco);
 
-test('CT-03 — RN03/RNF04: perfil ALUNO recebe 403 em todas as operações administrativas', async () => {
+test('CT-03 — RN03/RNF04: perfil ALUNO recebe 403 em todas as rotas exclusivas de ADMIN', async () => {
   const aluno = await entrar('ana@emprestalab.test', 'Aluno@2026');
 
   const casos = [
     ['POST', '/api/itens', { nome: 'Não deve criar' }],
+    ['PUT', '/api/itens/1', { nome: 'Não deve alterar' }],
+    ['DELETE', '/api/itens/1', undefined],
+    ['GET', '/api/itens/1/qrcode', undefined],
     ['POST', '/api/categorias', { nome: 'Não deve criar' }],
+    ['PUT', '/api/categorias/1', { nome: 'Não deve alterar' }],
+    ['DELETE', '/api/categorias/1', undefined],
     ['GET', '/api/emprestimos', undefined],
+    ['PATCH', '/api/emprestimos/1/aprovar', undefined],
+    ['PATCH', '/api/emprestimos/1/recusar', { motivo: 'Não deve recusar' }],
+    ['PATCH', '/api/emprestimos/1/retirar', undefined],
+    ['PATCH', '/api/emprestimos/1/devolver', { estado: 'BOM' }],
     ['GET', '/api/painel/resumo', undefined],
   ];
 

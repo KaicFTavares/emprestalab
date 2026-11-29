@@ -1,4 +1,4 @@
-const bcrypt = require('bcrypt');
+const bcrypt = require('bcryptjs');
 const usuarios = require('../repositories/usuarios.repositorio');
 const { ErroHttp } = require('../utils/erros');
 const { normalizarEmail, validarEmail, validarSenha } = require('../utils/validacao');

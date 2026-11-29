@@ -1,7 +1,7 @@
 const { Router } = require('express');
 const { asyncHandler } = require('../utils/erros');
 const { lerPaginacao, montarPaginacao } = require('../utils/paginacao');
-const itens = require('../repositories/itens.repositorio');
+const itens = require('../repositories/itens-publico.repositorio');
 const categorias = require('../repositories/categorias.repositorio');
 
 /**

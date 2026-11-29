@@ -337,7 +337,8 @@ class Documento:
             legenda, larguras = self.legenda_pendente
             self.n_quadro += 1
             self.paragrafo(f"Quadro {self.n_quadro} — {legenda}", alinha="center",
-                           espacamento=100, tamanho=TAM_LEGENDA, antes=300, depois=60)
+                           espacamento=100, tamanho=TAM_LEGENDA, antes=300, depois=60,
+                           manter_proximo=True)
             self.legenda_pendente = None
 
         c = self._novo_cursor(alinha="left", espacamento=100, antes=60, depois=60)
@@ -347,9 +348,14 @@ class Documento:
         tabela.IsWidthRelative = False
         tabela.Width = 16000
         try:
-            tabela.Split = False
+            tabela.Split = True
         except Exception:
             pass
+        try:
+            tabela.HeaderRowCount = 1
+            tabela.RepeatHeadline = True
+        except Exception as erro:
+            print("aviso: cabecalho repetido nao aplicado:", erro)
 
         pesos = list(larguras) if (larguras and len(larguras) == n_colunas) else [1] * n_colunas
         try:
@@ -422,7 +428,11 @@ def configurar_paginas(doc):
     c.CharFontName = FONTE
     c.CharHeight = 10
     campo = doc.createInstance("com.sun.star.text.TextField.PageNumber")
-    campo.Offset = -1  # capa não é contada
+    # O sumário usa a contagem física das páginas. Manter o mesmo valor no
+    # cabeçalho evita que a INTRODUCTION e os apêndices apareçam com números
+    # diferentes no texto e no índice. As páginas pré-textuais não exibem o
+    # campo porque usam o estilo "First Page".
+    campo.Offset = 0
     try:
         campo.NumberingType = 4  # com.sun.star.style.NumberingType.ARABIC
     except Exception as erro:
@@ -457,15 +467,22 @@ def configurar_paginas(doc):
         except Exception:
             continue
         item.CharFontName = FONTE
-        item.CharHeight = TAM
         item.ParaFirstLineIndent = 0
         if nome == "Contents Heading":
+            item.CharHeight = TAM
             item.CharWeight = 150.0
             item.ParaAdjust = 3
             item.ParaTopMargin = 200
             item.ParaBottomMargin = 600
         else:
+            item.CharHeight = 10
             item.ParaAdjust = 0
+            item.ParaTopMargin = 0
+            item.ParaBottomMargin = 0
+            esp_indice = uno.createUnoStruct("com.sun.star.style.LineSpacing")
+            esp_indice.Mode = 0
+            esp_indice.Height = 100
+            item.ParaLineSpacing = esp_indice
 
     for nome, antes, depois in (("Heading 1", 600, 300), ("Heading 2", 400, 200)):
         h = para.getByName(nome)
@@ -566,6 +583,8 @@ def capa(doc, meta, d):
     d.paragrafo(meta.get("professor", "").upper(), alinha="center", espacamento=100)
     d.vazio(4)
     d.paragrafo(meta.get("autor", ""), alinha="center", espacamento=100)
+    if meta.get("matricula"):
+        d.paragrafo(f"Matrícula: {meta.get('matricula', '')}", alinha="center", espacamento=100)
     d.vazio(3)
     d.paragrafo(meta.get("titulo", "").upper(), alinha="center", espacamento=100,
                 tamanho=16, negrito=True)
@@ -578,6 +597,8 @@ def capa(doc, meta, d):
 def folha_rosto(doc, meta, d):
     d.quebrar("First Page", quebrar=True)
     d.paragrafo(meta.get("autor", ""), alinha="center", espacamento=100)
+    if meta.get("matricula"):
+        d.paragrafo(f"Matrícula: {meta.get('matricula', '')}", alinha="center", espacamento=100)
     d.vazio(3)
     d.paragrafo(meta.get("titulo", "").upper(), alinha="center", espacamento=100,
                 tamanho=16, negrito=True)

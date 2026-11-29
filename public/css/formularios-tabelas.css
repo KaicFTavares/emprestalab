@@ -1,0 +1,206 @@
+/* ==========================================================================
+   Formulários
+   ========================================================================== */
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-1);
+  margin-bottom: var(--e-4);
+}
+
+.campo label {
+  font-size: var(--tamanho-sm);
+  font-weight: 700;
+  color: var(--cor-texto);
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  font-family: inherit;
+  font-size: var(--tamanho-base);
+  color: var(--cor-texto);
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: var(--raio);
+  padding: 0.6rem 0.75rem;
+  min-height: 44px;
+  width: 100%;
+}
+
+.campo textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: none;
+  border-color: var(--ufam-verde);
+  box-shadow: var(--foco);
+}
+
+.campo input[aria-invalid='true'],
+.campo select[aria-invalid='true'] {
+  border-color: var(--ufam-vermelho);
+}
+
+.campo__ajuda {
+  font-size: var(--tamanho-xs);
+  color: var(--cor-texto-tenue);
+}
+
+.campo__erro {
+  font-size: var(--tamanho-xs);
+  color: var(--ufam-vermelho-escuro);
+  font-weight: 700;
+}
+
+.grupo-radio {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-2);
+}
+
+.grupo-radio label {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  font-weight: 400;
+  font-size: var(--tamanho-sm);
+}
+
+.formulario-filtros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--e-3);
+  align-items: end;
+}
+
+/* ==========================================================================
+   Tabelas
+   ========================================================================== */
+
+.tabela-envolucro {
+  overflow-x: auto;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-lg);
+}
+
+table.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--tamanho-sm);
+  min-width: 640px;
+}
+
+.tabela th,
+.tabela td {
+  padding: var(--e-3);
+  text-align: left;
+  border-bottom: 1px solid var(--cor-borda);
+  vertical-align: middle;
+}
+
+.tabela thead th {
+  background: var(--cor-superficie-alt);
+  font-size: var(--tamanho-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--cor-texto-suave);
+  position: sticky;
+  top: 0;
+}
+
+.tabela tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tabela tbody tr:hover {
+  background: var(--cor-superficie-alt);
+}
+
+/* ==========================================================================
+   Tabelas em telas pequenas
+   --------------------------------------------------------------------------
+   Abaixo de 640 px cada linha vira um cartão. O cabeçalho é escondido e o
+   rótulo de cada célula vem de data-rotulo, preenchido pelo JavaScript.
+   Assim a tabela não exige rolagem horizontal para chegar às ações.
+   ========================================================================== */
+
+@media (max-width: 640px) {
+  .tabela-envolucro {
+    overflow: visible;
+    border: 0;
+    background: transparent;
+  }
+
+  table.tabela {
+    min-width: 0;
+  }
+
+  .tabela thead {
+    display: none;
+  }
+
+  .tabela tbody,
+  .tabela tr,
+  .tabela td {
+    display: block;
+    width: 100%;
+  }
+
+  .tabela tbody tr {
+    margin-bottom: var(--e-3);
+    padding: var(--e-2) var(--e-4);
+    background: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-lg);
+  }
+
+  .tabela tbody tr:hover {
+    background: var(--cor-superficie);
+  }
+
+  .tabela th,
+  .tabela td {
+    padding: var(--e-2) 0;
+    border: 0;
+  }
+
+  .tabela td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--e-4);
+    text-align: right;
+  }
+
+  .tabela td::before {
+    content: attr(data-rotulo);
+    flex: 0 0 auto;
+    font-size: var(--tamanho-xs);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--cor-texto-suave);
+    text-align: left;
+  }
+
+  .tabela td[colspan] {
+    display: block;
+    text-align: left;
+  }
+
+  .tabela td[colspan]::before {
+    content: none;
+  }
+
+  .tabela td .linha {
+    justify-content: flex-end;
+  }
+}
+

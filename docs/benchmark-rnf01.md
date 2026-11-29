@@ -1,6 +1,6 @@
 # Benchmark RNF01 — GET /api/itens
 
-> Medição local automatizada executada em 2026-11-21T08:27:13.940Z.
+> Medição local automatizada executada em 2026-11-21T08:42:02.233Z.
 > O resultado é uma evidência da implementação em desenvolvimento, não uma
 > medição de produção.
 
@@ -13,9 +13,9 @@
 | Requisições de aquecimento | 20 |
 | Requisições medidas | 200 |
 | Erros | 0 |
-| p50 | 3.07 ms |
-| p95 | 5.35 ms |
-| p99 | 6 ms |
+| p50 | 2.36 ms |
+| p95 | 3.39 ms |
+| p99 | 4.05 ms |
 | Meta (p95) | < 500 ms |
 | Resultado | **APROVADO** |
 

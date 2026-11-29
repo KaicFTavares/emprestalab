@@ -1,0 +1,210 @@
+/* ==========================================================================
+   Linha do tempo de disponibilidade
+   ========================================================================== */
+
+.linha-tempo {
+  position: relative;
+  margin: var(--e-4) 0;
+  padding-left: var(--e-5);
+  border-left: 2px dashed var(--cor-borda-forte);
+}
+
+.linha-tempo__momento {
+  position: relative;
+  margin-bottom: var(--e-3);
+}
+
+.linha-tempo__momento::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--e-5) * -1 - 6px);
+  top: 0.45rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ufam-verde);
+  border: 2px solid var(--cor-superficie);
+  box-shadow: 0 0 0 1px var(--ufam-verde);
+}
+
+.linha-tempo__momento[data-status='APROVADO']::before {
+  background: var(--ufam-petroleo-claro);
+  box-shadow: 0 0 0 1px var(--ufam-petroleo-claro);
+}
+
+.linha-tempo__momento[data-status='RETIRADO']::before {
+  background: var(--ufam-ocre);
+  box-shadow: 0 0 0 1px var(--ufam-ocre);
+}
+
+.linha-tempo__titulo {
+  font-weight: 700;
+  font-size: var(--tamanho-sm);
+}
+
+.linha-tempo__periodo {
+  font-size: var(--tamanho-xs);
+  color: var(--cor-texto-tenue);
+}
+
+/* ==========================================================================
+   Avisos, mensagens e estados
+   ========================================================================== */
+
+.aviso {
+  border-radius: var(--raio);
+  padding: var(--e-3) var(--e-4);
+  font-size: var(--tamanho-sm);
+  border: 1px solid;
+  display: flex;
+  gap: var(--e-2);
+  align-items: flex-start;
+  margin-bottom: var(--e-4);
+}
+
+.aviso--erro {
+  background: var(--ufam-vermelho-claro);
+  border-color: var(--ufam-vermelho);
+  color: #7c0e14;
+}
+
+.aviso--atencao {
+  background: var(--ufam-ocre-claro);
+  border-color: var(--ufam-ocre);
+  color: #6b4800;
+}
+
+.aviso--informacao {
+  background: var(--ufam-petroleo-clarissimo);
+  border-color: var(--ufam-petroleo-claro);
+  color: var(--ufam-petroleo);
+}
+
+.aviso--sucesso {
+  background: var(--ufam-verde-claro);
+  border-color: var(--ufam-verde);
+  color: var(--ufam-verde-escuro);
+}
+
+.estado-vazio {
+  text-align: center;
+  padding: var(--e-7) var(--e-4);
+  color: var(--cor-texto-suave);
+}
+
+.estado-vazio__icone {
+  font-size: 2.5rem;
+  margin-bottom: var(--e-2);
+}
+
+/* Mensagens temporárias (toast) */
+.avisos-flutuantes {
+  position: fixed;
+  right: var(--e-5);
+  bottom: var(--e-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-2);
+  z-index: 50;
+  max-width: min(380px, calc(100vw - 32px));
+}
+
+.toast {
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda-forte);
+  border-left: 4px solid var(--ufam-verde);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra-lg);
+  padding: var(--e-3) var(--e-4);
+  font-size: var(--tamanho-sm);
+  animation: surgir 0.2s ease-out;
+}
+
+.toast--erro {
+  border-left-color: var(--ufam-vermelho);
+}
+
+.toast--informacao {
+  border-left-color: var(--ufam-petroleo-claro);
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Indicador de carregamento */
+.carregando {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--cor-borda-forte);
+  border-top-color: var(--ufam-verde);
+  border-radius: 50%;
+  animation: girar 0.7s linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ==========================================================================
+   Diálogo (modal)
+   ========================================================================== */
+
+.dialogo-fundo {
+  position: fixed;
+  inset: 0;
+  background: rgba(35, 31, 32, 0.55);
+  display: grid;
+  place-items: center;
+  padding: var(--e-4);
+  z-index: 40;
+}
+
+.dialogo-fundo[hidden] {
+  display: none;
+}
+
+.dialogo {
+  background: var(--cor-superficie);
+  border-radius: var(--raio-lg);
+  box-shadow: var(--sombra-lg);
+  width: min(520px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  padding: var(--e-5);
+}
+
+.dialogo__cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--e-3);
+  margin-bottom: var(--e-3);
+}
+
+.dialogo__fechar {
+  background: transparent;
+  border: none;
+  font-size: var(--tamanho-lg);
+  cursor: pointer;
+  color: var(--cor-texto-suave);
+  line-height: 1;
+}
+

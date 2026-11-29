@@ -1,0 +1,129 @@
+/* ==========================================================================
+   Vitrine (página pública)
+   ========================================================================== */
+
+.vitrine-capa {
+  background: linear-gradient(135deg, var(--ufam-petroleo) 0%, var(--ufam-petroleo-claro) 100%);
+  color: #fff;
+  padding-block: var(--e-8) var(--e-7);
+}
+
+.vitrine-capa h1,
+.vitrine-capa h2 {
+  color: #fff;
+}
+
+.vitrine-capa p {
+  max-width: 62ch;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.vitrine-destaques {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--e-4);
+  margin-top: var(--e-5);
+}
+
+.destaque {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--raio);
+  padding: var(--e-4);
+}
+
+.destaque strong {
+  display: block;
+  font-size: var(--tamanho-xl);
+  line-height: 1.1;
+}
+
+.destaque span {
+  font-size: var(--tamanho-sm);
+  opacity: 0.9;
+}
+
+/* ==========================================================================
+   Painel de indicadores
+   ========================================================================== */
+
+.indicadores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--e-4);
+}
+
+.indicador {
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-lg);
+  padding: var(--e-4);
+  border-top: 4px solid var(--ufam-verde);
+}
+
+.indicador--alerta {
+  border-top-color: var(--ufam-vermelho);
+}
+
+.indicador--atencao {
+  border-top-color: var(--ufam-ocre);
+}
+
+.indicador--neutro {
+  border-top-color: var(--ufam-petroleo-claro);
+}
+
+.indicador__valor {
+  font-size: var(--tamanho-xxl);
+  font-weight: 700;
+  color: var(--ufam-petroleo);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.indicador__rotulo {
+  font-size: var(--tamanho-sm);
+  color: var(--cor-texto-suave);
+}
+
+.barras {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+}
+
+.barra {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--e-2);
+  align-items: center;
+  font-size: var(--tamanho-sm);
+}
+
+.barra__trilho {
+  grid-column: 1 / -1;
+  height: 10px;
+  background: var(--cor-superficie-alt);
+  border: 1px solid var(--cor-borda);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.barra__preenchimento {
+  height: 100%;
+  background: var(--ufam-verde);
+}
+
+/* ==========================================================================
+   Paginação
+   ========================================================================== */
+
+.paginacao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-3);
+  margin-top: var(--e-5);
+  font-size: var(--tamanho-sm);
+}
+

@@ -4,7 +4,10 @@
 
 const assert = require('node:assert/strict');
 const request = require('supertest');
-const bcrypt = require('bcrypt');
+const bcrypt = require('bcryptjs');
+// Configura DATABASE_URL antes de carregar a aplicação: caso contrário o
+// pool poderia ser criado apontando para o banco de desenvolvimento.
+require('./ambiente');
 const app = require('../../src/app');
 const { consultar } = require('../../src/config/db');
 const { hojeISO, somarDias } = require('../../src/utils/validacao');

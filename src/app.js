@@ -18,11 +18,20 @@ app.use(criarSessao());
 // Arquivos estáticos (HTML, CSS, JS, imagens). A opção `extensions` permite
 // acessar /login em vez de /login.html.
 //
-// Não se define maxAge de propósito: durante o desenvolvimento é comum
-// alterar o CSS e o navegador servir a versão antiga do cache. Sem cache
-// fixo, o Express revalida o arquivo pelo ETag e o navegador baixa só o que
-// mudou — o custo é irrelevante para uma aplicação local.
-app.use(express.static(path.join(__dirname, '..', 'public'), { extensions: ['html'] }));
+// HTML, CSS e JavaScript não são armazenados em cache. A aplicação é local e
+// muda com frequência; entregar sempre a versão do disco evita que uma
+// demonstração use um JavaScript antigo após uma atualização. Os demais
+// arquivos podem aproveitar o cache padrão do Express.
+app.use(
+  express.static(path.join(__dirname, '..', 'public'), {
+    extensions: ['html'],
+    setHeaders(res, caminho) {
+      if (/\.(?:html|css|js)$/.test(caminho)) {
+        res.setHeader('Cache-Control', 'no-store');
+      }
+    },
+  })
+);
 
 app.use('/api', rotas);
 

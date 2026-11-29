@@ -83,13 +83,20 @@ async function carregarPainel() {
     } else {
       for (const emprestimo of dados.emprestimos_atrasados) {
         const linha = criarElemento('tr');
-        linha.append(criarElemento('td', { texto: emprestimo.usuario_nome }));
-        linha.append(criarElemento('td', { texto: emprestimo.usuario_email }));
-        linha.append(criarElemento('td', { texto: emprestimo.item_nome }));
-        linha.append(criarElemento('td', { texto: emprestimo.localizacao }));
-        linha.append(criarElemento('td', { texto: formatarData(emprestimo.data_prevista) }));
+        linha.append(criarElemento('td', { texto: emprestimo.usuario_nome, 'data-rotulo': 'Aluno' }));
+        linha.append(criarElemento('td', { texto: emprestimo.usuario_email, 'data-rotulo': 'Contato' }));
+        linha.append(criarElemento('td', { texto: emprestimo.item_nome, 'data-rotulo': 'Item' }));
+        linha.append(
+          criarElemento('td', { texto: emprestimo.localizacao, 'data-rotulo': 'Localização' })
+        );
+        linha.append(
+          criarElemento('td', {
+            texto: formatarData(emprestimo.data_prevista),
+            'data-rotulo': 'Devolução prevista',
+          })
+        );
 
-        const celulaDias = criarElemento('td');
+        const celulaDias = criarElemento('td', { 'data-rotulo': 'Dias de atraso' });
         celulaDias.append(
           criarElemento('span', {
             class: 'selo selo--vermelho',

@@ -68,7 +68,7 @@ CREATE TABLE IF NOT EXISTS itens (
 -- scripts/init-db.js, para que CURRENT_DATE seja o dia do ICET.
 --
 -- O atraso NÃO é uma coluna: é calculado por comparação com CURRENT_DATE,
--- porque é um dado derivado (decisão D6, ver docs/02-requisitos.md).
+-- porque é um dado derivado (decisão documentada no ADR-001).
 -- A quantidade de itens em circulação também não é coluna: é calculada.
 -- ---------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS emprestimos (
@@ -117,6 +117,21 @@ CREATE TABLE IF NOT EXISTS notificacoes (
     tipo IN ('SOLICITACAO', 'APROVACAO', 'RECUSA', 'RETIRADA', 'ATRASO', 'DEVOLUCAO', 'CANCELAMENTO')
   )
 );
+
+-- ---------------------------------------------------------------------------
+-- sessoes: armazenamento das sessões do express-session (connect-pg-simple).
+-- Declarada aqui para que o schema seja completo e para que db:reset possa
+-- limpar a tabela mesmo antes de o servidor criar a primeira sessão.
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS sessoes (
+  sid    VARCHAR NOT NULL,
+  sess   JSON    NOT NULL,
+  expire TIMESTAMP(6) NOT NULL,
+
+  CONSTRAINT sessoes_pkey PRIMARY KEY (sid)
+);
+
+CREATE INDEX IF NOT EXISTS idx_sessoes_expire ON sessoes (expire);
 
 -- ---------------------------------------------------------------------------
 -- Índices para as consultas realmente usadas pela aplicação.

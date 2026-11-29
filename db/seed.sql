@@ -152,3 +152,41 @@ BEGIN
          (v_beatriz, 'APROVACAO', 'Sua solicitação do item Arduino Uno R3 foi aprovada.', FALSE),
          (v_carlos, 'ATRASO', 'A devolução do item Multímetro digital está atrasada.', FALSE);
 END $$;
+
+-- ---------------------------------------------------------------------------
+-- Alinha as sequências com os IDs existentes.
+--
+-- O seed normal usa o serial, mas um banco criado por uma versão anterior
+-- (ou restaurado de um dump) pode ter registros com IDs explícitos e a
+-- sequência ainda em 1. Sem este ajuste, o próximo cadastro tentaria usar um
+-- ID já ocupado e falharia com violação de chave primária.
+-- ---------------------------------------------------------------------------
+SELECT setval(
+  pg_get_serial_sequence('usuarios', 'id'),
+  GREATEST((SELECT COALESCE(max(id), 0) FROM usuarios), 1),
+  (SELECT max(id) FROM usuarios) IS NOT NULL
+);
+
+SELECT setval(
+  pg_get_serial_sequence('categorias', 'id'),
+  GREATEST((SELECT COALESCE(max(id), 0) FROM categorias), 1),
+  (SELECT max(id) FROM categorias) IS NOT NULL
+);
+
+SELECT setval(
+  pg_get_serial_sequence('itens', 'id'),
+  GREATEST((SELECT COALESCE(max(id), 0) FROM itens), 1),
+  (SELECT max(id) FROM itens) IS NOT NULL
+);
+
+SELECT setval(
+  pg_get_serial_sequence('emprestimos', 'id'),
+  GREATEST((SELECT COALESCE(max(id), 0) FROM emprestimos), 1),
+  (SELECT max(id) FROM emprestimos) IS NOT NULL
+);
+
+SELECT setval(
+  pg_get_serial_sequence('notificacoes', 'id'),
+  GREATEST((SELECT COALESCE(max(id), 0) FROM notificacoes), 1),
+  (SELECT max(id) FROM notificacoes) IS NOT NULL
+);

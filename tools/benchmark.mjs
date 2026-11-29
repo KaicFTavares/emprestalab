@@ -21,6 +21,7 @@ import os from 'node:os';
 import { performance } from 'node:perf_hooks';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { gerarRelatorioMarkdown } from './benchmark-relatorio.mjs';
 
 const require = createRequire(import.meta.url);
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -207,47 +208,7 @@ async function main() {
       passou,
     };
 
-    const markdown = `# Benchmark RNF01 — GET /api/itens
-
-> Medição local automatizada executada em ${resultado.data}.
-> O resultado é uma evidência da implementação em desenvolvimento, não uma
-> medição de produção.
-
-## Resultado
-
-| Métrica | Valor |
-|---|---:|
-| Itens no catálogo | ${resultado.itens} |
-| Combinações de filtros | ${resultado.filtros_distintos} |
-| Requisições de aquecimento | ${resultado.aquecimentos} |
-| Requisições medidas | ${resultado.requisicoes_medidas} |
-| Erros | ${resultado.erros} |
-| p50 | ${resultado.latencia_ms.p50} ms |
-| p95 | ${resultado.latencia_ms.p95} ms |
-| p99 | ${resultado.latencia_ms.p99} ms |
-| Meta (p95) | < ${resultado.alvo_p95_ms} ms |
-| Resultado | ${passou ? '**APROVADO**' : '**REPROVADO**'} |
-
-## Ambiente
-
-- Node.js: \`${resultado.node}\`
-- PostgreSQL: \`${resultado.postgres}\`
-- Sistema: \`${resultado.sistema}\`
-- CPU: \`${resultado.cpu}\`
-- Banco: PostgreSQL temporário isolado; o banco de desenvolvimento não foi alterado.
-
-## Metodologia
-
-O script cria 500 itens distribuídos em cinco categorias e cinco localizações.
-Metade das unidades é comprometida por empréstimos aprovados, para que os
-filtros de disponibilidade sejam exercitados. São 50 combinações de filtros
-(categoria × localização × disponibilidade), 20 aquecimentos e 200 medições.
-Cada amostra mede o tempo total da requisição HTTP, incluindo a resposta.
-Os percentis usam o posto mais próximo: \`p95 = ordenado[ceil(0,95 × n) - 1]\`.
-
-A medição local não inclui latência de rede, balanceamento ou produção em
-nuvem. Ela verifica o objetivo de projeto declarado para a versão atual.
-`;
+    const markdown = gerarRelatorioMarkdown(resultado);
 
     await writeFile(path.join(raiz, 'docs/benchmark-rnf01.md'), markdown, 'utf8');
     console.log(JSON.stringify(resultado, null, 2));

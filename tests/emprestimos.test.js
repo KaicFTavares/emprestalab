@@ -15,7 +15,7 @@ const { consultar } = require('../src/config/db');
 before(prepararBanco);
 after(descartarBanco);
 
-test('CT-07 — RN05: o prazo de devolução é sete dias após a retirada', async () => {
+test('CT-07 — RN05: o prazo de devolução é sete dias após a data prevista de retirada', async () => {
   const aluno = await criarAluno('Aluno do Prazo');
   const admin = await entrar('admin@emprestalab.test', 'Admin@2026');
   const item = await criarItem(admin, { nome: 'Item com prazo padrão' });

@@ -1,0 +1,171 @@
+/* ==========================================================================
+   Cabeçalho e navegação
+   ========================================================================== */
+
+.cabecalho {
+  background: var(--ufam-petroleo);
+  color: #fff;
+  box-shadow: var(--sombra);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.cabecalho__conteudo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-4);
+  min-height: 68px;
+  padding-block: var(--e-2);
+  flex-wrap: wrap;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  color: #fff;
+  text-decoration: none;
+}
+
+.marca:hover {
+  color: #fff;
+}
+
+.marca__logo {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--raio);
+  background: var(--ufam-verde);
+  color: var(--ufam-preto);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: var(--tamanho-md);
+  flex-shrink: 0;
+}
+
+.marca__texto strong {
+  display: block;
+  font-size: var(--tamanho-md);
+  letter-spacing: 0.2px;
+}
+
+.marca__texto span {
+  display: block;
+  font-size: var(--tamanho-xs);
+  opacity: 0.85;
+}
+
+.navegacao {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  flex-wrap: wrap;
+}
+
+.navegacao a {
+  color: #fff;
+  text-decoration: none;
+  padding: var(--e-2) var(--e-3);
+  border-radius: var(--raio-sm);
+  font-size: var(--tamanho-sm);
+}
+
+.navegacao a:hover,
+.navegacao a[aria-current='page'] {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+/* Sino de notificações */
+.sino {
+  position: relative;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+  border-radius: var(--raio);
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  font-size: var(--tamanho-md);
+  display: grid;
+  place-items: center;
+}
+
+.sino:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.sino__contador {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: var(--ufam-vermelho);
+  color: #fff;
+  border-radius: 999px;
+  font-size: var(--tamanho-xs);
+  font-weight: 700;
+  min-width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  padding-inline: 4px;
+}
+
+.painel-sino {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(360px, calc(100vw - 32px));
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra-lg);
+  padding: var(--e-3);
+  max-height: 420px;
+  overflow: auto;
+  z-index: 30;
+}
+
+.painel-sino[hidden] {
+  display: none;
+}
+
+.notificacao {
+  border-bottom: 1px solid var(--cor-borda);
+  padding: var(--e-3) var(--e-1);
+  font-size: var(--tamanho-sm);
+}
+
+.notificacao:last-child {
+  border-bottom: none;
+}
+
+.notificacao--nao-lida {
+  background: var(--ufam-verde-claro);
+}
+
+.notificacao time {
+  display: block;
+  color: var(--cor-texto-tenue);
+  font-size: var(--tamanho-xs);
+  margin-top: var(--e-1);
+}
+
+/* Em telas pequenas o sino fica no meio da navegação; ancorar o painel à
+   direita dele faria o conteúdo sair da viewport. Vira uma folha inferior. */
+@media (max-width: 640px) {
+  .painel-sino {
+    position: fixed;
+    top: auto;
+    right: var(--e-4);
+    bottom: var(--e-4);
+    left: var(--e-4);
+    width: auto;
+    max-height: 60vh;
+  }
+}
+

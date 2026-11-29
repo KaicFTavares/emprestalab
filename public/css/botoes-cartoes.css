@@ -1,0 +1,213 @@
+/* ==========================================================================
+   Botões
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-2);
+  padding: 0.65rem 1.15rem;
+  border-radius: var(--raio);
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: var(--tamanho-sm);
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: filter 0.15s ease, background-color 0.15s ease, transform 0.05s ease;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Verde institucional com texto quase preto: 5,05:1 de contraste. */
+.btn--primario {
+  background: var(--ufam-verde);
+  color: var(--ufam-preto);
+  border-color: var(--ufam-verde-escuro);
+}
+
+.btn--primario:hover:not(:disabled) {
+  background: #00b95d;
+}
+
+.btn--secundario {
+  background: var(--ufam-petroleo);
+  color: #fff;
+}
+
+.btn--secundario:hover:not(:disabled) {
+  background: #123c5c;
+}
+
+.btn--contorno {
+  background: transparent;
+  color: var(--ufam-petroleo);
+  border-color: var(--ufam-petroleo-claro);
+}
+
+.btn--contorno:hover:not(:disabled) {
+  background: var(--ufam-petroleo-clarissimo);
+}
+
+.btn--perigo {
+  background: var(--ufam-vermelho-escuro);
+  color: #fff;
+}
+
+.btn--perigo:hover:not(:disabled) {
+  background: #8f0e15;
+}
+
+.btn--fantasma {
+  background: transparent;
+  color: var(--cor-texto-suave);
+  border-color: var(--cor-borda-forte);
+}
+
+.btn--fantasma:hover:not(:disabled) {
+  background: var(--cor-superficie-alt);
+}
+
+.btn--pequeno {
+  padding: 0.4rem 0.75rem;
+  font-size: var(--tamanho-xs);
+}
+
+.btn--bloco {
+  width: 100%;
+}
+
+/* ==========================================================================
+   Cartões
+   ========================================================================== */
+
+.cartao {
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-lg);
+  padding: var(--e-5);
+  box-shadow: var(--sombra-sm);
+}
+
+.cartao--compacto {
+  padding: var(--e-4);
+}
+
+.cartao--destaque {
+  border-left: 4px solid var(--ufam-verde);
+}
+
+.cartao__cabecalho {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--e-3);
+  margin-bottom: var(--e-3);
+}
+
+.cartao__titulo {
+  margin: 0;
+  font-size: var(--tamanho-md);
+}
+
+.cartao__texto {
+  color: var(--cor-texto-suave);
+  font-size: var(--tamanho-sm);
+  margin: 0;
+}
+
+/* Item do catálogo */
+.item-cartao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-2);
+  height: 100%;
+}
+
+.item-cartao__nome {
+  margin: 0;
+  font-size: var(--tamanho-md);
+}
+
+.item-cartao__meta {
+  display: block;
+  font-size: var(--tamanho-xs);
+  color: var(--cor-texto-tenue);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.item-cartao__descricao {
+  font-size: var(--tamanho-sm);
+  color: var(--cor-texto-suave);
+  margin: 0;
+  flex: 1;
+}
+
+.item-cartao__rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-2);
+  margin-top: var(--e-2);
+}
+
+/* ==========================================================================
+   Selos de status
+   ========================================================================== */
+
+.selo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-1);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: var(--tamanho-xs);
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.selo--verde {
+  background: var(--ufam-verde-claro);
+  color: var(--ufam-verde-escuro);
+}
+
+.selo--azul {
+  background: var(--ufam-petroleo-clarissimo);
+  color: var(--ufam-petroleo);
+}
+
+.selo--ambar {
+  background: var(--ufam-ocre-claro);
+  color: #7a5200;
+}
+
+.selo--vermelho {
+  background: var(--ufam-vermelho-claro);
+  color: var(--ufam-vermelho-escuro);
+}
+
+.selo--roxo {
+  background: var(--ufam-roxo-claro);
+  color: var(--ufam-roxo);
+}
+
+.selo--neutro {
+  background: #eef0f1;
+  color: var(--cor-texto-suave);
+}
+
