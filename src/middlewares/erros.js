@@ -33,7 +33,7 @@ function tratadorDeErros(erro, req, res, proximo) {
   // Códigos do PostgreSQL: 23505 = UNIQUE, 23503 = FK, 23514 = CHECK.
   if (erro.code === '23505') {
     return res.status(409).json({
-      erro: 'Já existe um registro com este valor. Use outro e-mail ou outro nome.',
+      erro: 'Já existe um registro com este valor. Confira o CPF ou o nome informado.',
     });
   }
   if (erro.code === '23503') {

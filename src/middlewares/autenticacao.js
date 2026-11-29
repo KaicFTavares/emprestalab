@@ -2,7 +2,7 @@ const { ErroHttp } = require('../utils/erros');
 
 /**
  * Barra a requisição quando não há usuário na sessão.
- * A sessão guarda apenas id, nome, e-mail e perfil — nunca a senha.
+ * A sessão guarda apenas id, nome, CPF e perfil — nunca a senha.
  */
 function exigirLogin(req, res, proximo) {
   if (!req.session?.usuario) {

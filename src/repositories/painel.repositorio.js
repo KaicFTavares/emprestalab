@@ -27,7 +27,7 @@ async function resumo() {
   return rows[0];
 }
 
-/** Itens mais然大 usados, com a contagem de empréstimos. */
+/** Itens mais usados, com a contagem de empréstimos. */
 async function maisUsados(limite = 5) {
   const { rows } = await consultar(
     `SELECT i.id,
