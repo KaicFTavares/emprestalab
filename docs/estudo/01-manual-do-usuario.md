@@ -394,6 +394,10 @@ O botão **Atualizar** recarrega tudo. Não há atualização automática: os n�
 
 Esta parte é a ponte entre "eu sei usar" e "eu sei explicar". Cada regra tem um código (RN) usado nos documentos e nos testes.
 
+![O caminho de uma solicitação](../img/estudo/fluxo-solicitacao.svg)
+
+O desenho acima é o fluxo completo, do aluno escolhendo o item até a devolução registrada. Note que **aprovar não é entregar**: a retirada é um passo separado, e é ela que faz o prazo começar a contar.
+
 | Código | Regra | O que o usuário percebe |
 |---|---|---|
 | **RN01** | CPF único | "Este CPF já está cadastrado" |
