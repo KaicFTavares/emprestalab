@@ -6,6 +6,8 @@ Trabalho final da disciplina de Programação Web — Prof. Antônio Alberto
 
 **Kaic Fernandes Tavares (22351495)**
 
+Repositório: <https://github.com/KaicFTavares/emprestalab>
+
 ## Visão geral
 
 O EmprestaLab possui:
@@ -296,7 +298,7 @@ git log --oneline --decorate --graph
 Crie um repositório vazio no GitHub, adicione o remoto e publique:
 
 ```bash
-git remote add origin https://github.com/<usuario>/emprestalab.git
+git remote add origin https://github.com/KaicFTavares/emprestalab.git
 git push -u origin master
 ```
 
