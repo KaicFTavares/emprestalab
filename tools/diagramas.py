@@ -190,7 +190,7 @@ def modelo_relacional():
     rotulo = f(SERIF_B, 20)
 
     usuarios = tabela(d, 20, 40, 330, "usuarios", [
-        ("id", "PK"), ("nome", ""), ("email", "UNIQUE"), ("senha_hash", ""),
+        ("id", "PK"), ("nome", ""), ("cpf", "UNIQUE"), ("senha_hash", ""),
         ("perfil", ""), ("criado_em", "")], titulo, campo)
 
     emprestimos = tabela(d, 560, 40, 420, "emprestimos", [

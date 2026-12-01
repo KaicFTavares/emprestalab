@@ -1067,7 +1067,7 @@ O painel é uma **foto**: não atualiza sozinho. O botão "Atualizar" refaz a ch
 | Página | JavaScript | Responsabilidade |
 |---|---|---|
 | `index.html` | `vitrine.js` | catálogo público e números |
-| `login.html` | `login.js` | entrar e criar conta |
+| `login.html` | `login.js` | entrar com CPF |
 | `catalogo.html` | `catalogo.js` | filtros e paginação |
 | `item.html` | `item.js`, `item-timeline.js` | detalhe, linha do tempo, solicitação |
 | `meus-emprestimos.html` | `meus-emprestimos.js` | pedidos do aluno |

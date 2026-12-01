@@ -311,7 +311,7 @@ As notificações são internas ao banco. A criação para todos os administrado
 
 O painel executa quatro consultas em paralelo e devolve uma resposta composta, reduzindo idas e voltas ao servidor e evitando quatro requisições separadas no navegador. Os totais são calculados no banco a partir de status, datas e visão (`view`) de empréstimos.
 
-A vitrine pública usa repositório separado e não acessa a visão (`view`) que contém nome do aluno. O filtro público aceita busca, categoria, localização e paginação. Os testes verificam ausência de `usuario_nome` e `email` nos itens retornados.
+A vitrine pública usa repositório separado e não acessa a visão (`view`) que contém nome do aluno. O filtro público aceita busca, categoria, localização e paginação. Os testes verificam ausência de `usuario_nome` e `cpf` nos itens retornados.
 
 ### 5.8 Versionamento e documentação
 
@@ -426,8 +426,8 @@ O mapa completo, com corpos de requisição e exemplos de resposta, está em `do
 | Método | URL | Entrada principal | Resposta principal |
 |---|---|---|---|
 | GET | `/api` | — | 200, identificação e versão da API |
-| POST | `/api/auth/cadastro` | `nome`, `email`, `senha` | 201, usuário e cookie |
-| POST | `/api/auth/login` | `email`, `senha` | 200, usuário e cookie |
+| POST | `/api/auth/cadastro` | `nome`, `cpf`, `senha` | 201, usuário e cookie |
+| POST | `/api/auth/login` | `cpf`, `senha` | 200, usuário e cookie |
 | POST | `/api/auth/logout` | — | 204 |
 | GET | `/api/auth/eu` | — | 200, usuário da sessão |
 | GET | `/api/categorias` | — | 200, lista |

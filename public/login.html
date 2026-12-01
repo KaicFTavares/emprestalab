@@ -31,29 +31,6 @@
             acompanhar os prazos.
           </p>
 
-          <!-- Abas: sem JavaScript de biblioteca, o estado é controlado por
-               atributos hidden e por uma classe CSS. -->
-          <div class="linha" style="margin-bottom: var(--e-5)">
-            <button
-              class="btn btn--primario"
-              type="button"
-              id="aba-entrar"
-              aria-selected="true"
-              role="tab"
-            >
-              Entrar
-            </button>
-            <button
-              class="btn btn--contorno"
-              type="button"
-              id="aba-cadastrar"
-              aria-selected="false"
-              role="tab"
-            >
-              Criar conta
-            </button>
-          </div>
-
           <div id="area-erro" hidden></div>
 
           <!-- Formulário de entrada -->
@@ -67,9 +44,9 @@
                 inputmode="numeric"
                 autocomplete="username"
                 placeholder="___.___.___-__"
-                maxlength="14"
                 required
               />
+              <span class="campo__ajuda">Digite os 11 números do CPF; pontos e traço são opcionais.</span>
               <span class="campo__erro" id="erro-login-cpf" hidden></span>
             </div>
             <div class="campo">
@@ -82,40 +59,10 @@
             </button>
           </form>
 
-          <!-- Formulário de cadastro -->
-          <form id="form-cadastro" novalidate hidden>
-            <div class="campo">
-              <label for="cad-nome">Nome completo</label>
-              <input type="text" id="cad-nome" name="nome" autocomplete="name" required />
-              <span class="campo__erro" id="erro-cad-nome" hidden></span>
-            </div>
-            <div class="campo">
-              <label for="cad-cpf">CPF</label>
-              <input
-                type="text"
-                id="cad-cpf"
-                name="cpf"
-                inputmode="numeric"
-                autocomplete="off"
-                placeholder="___.___.___-__"
-                maxlength="14"
-                required
-              />
-              <span class="campo__ajuda">Usamos o CPF como identificador de acesso, igual ao RU Digital.</span>
-              <span class="campo__erro" id="erro-cad-cpf" hidden></span>
-            </div>
-            <div class="campo">
-              <label for="cad-senha">Senha</label>
-              <input type="password" id="cad-senha" name="senha" autocomplete="new-password" required />
-              <span class="campo__ajuda">
-                Mínimo de 8 caracteres, com pelo menos uma letra e um número.
-              </span>
-              <span class="campo__erro" id="erro-cad-senha" hidden></span>
-            </div>
-            <button class="btn btn--primario btn--bloco" type="submit" id="botao-cadastro">
-              Criar conta
-            </button>
-          </form>
+          <p class="texto-pequeno texto-suave" style="margin-top: var(--e-4)">
+            O acesso é restrito a estudantes com CPF cadastrado na coordenação.
+            Se você ainda não tem acesso, procure a secretaria do ICET.
+          </p>
         </div>
 
         <div class="cartao cartao--compacto" style="margin-top: var(--e-4)">

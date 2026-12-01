@@ -55,7 +55,7 @@ O campo `detalhe` só aparece quando há informação estruturada útil, como os
 | POST | `/auth/logout` | autenticado | — | 204 |
 | GET | `/auth/eu` | autenticado | — | 200 `{dados:{usuario}}` |
 
-O cadastro cria um usuário com perfil `ALUNO` e já abre a sessão. O perfil administrativo é criado pelo `seed.sql`. A senha exige ao menos oito caracteres, uma letra e um número; o armazenamento usa bcrypt com custo 10. O identificador de acesso é o **CPF**, como no RU Digital: ele é guardado só com os 11 dígitos (pontos e traço são removidos), tem o dígito verificador conferido pelo algoritmo módulo 11 antes de chegar ao banco e deve ser único.
+O cadastro cria um usuário com perfil `ALUNO` e já abre a sessão. A interface pública oferece apenas login: o endpoint de cadastro é mantido para os testes de integração e para provisionamento controlado, não para autocadastro. O perfil administrativo é criado pelo `seed.sql`. A senha exige ao menos oito caracteres, uma letra e um número; o armazenamento usa bcrypt com custo 10. O identificador de acesso é o **CPF**, como no RU Digital: ele é guardado só com os 11 dígitos (pontos e traço são removidos), tem o dígito verificador conferido pelo algoritmo módulo 11 antes de chegar ao banco e deve ser único.
 
 Exemplo do usuário retornado:
 
@@ -365,7 +365,7 @@ O item público contém somente `id`, `nome`, `descricao`, `categoria`, `localiz
 | Arquivo | Acesso | Função |
 |---|---|---|
 | `public/index.html` | público | Vitrine e entrada para login |
-| `public/login.html` | público | Login e cadastro em abas |
+| `public/login.html` | público | Login com CPF |
 | `public/catalogo.html` | aluno/admin | Busca, filtros, paginação e cartões de item |
 | `public/item.html?id=` | aluno/admin | Detalhe, linha do tempo, solicitação e QR administrativo |
 | `public/meus-emprestimos.html` | aluno/admin | Situação, cancelamento e histórico |

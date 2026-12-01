@@ -19,7 +19,7 @@ O sistema foi criado para responder a três perguntas:
 Ele oferece:
 
 - catálogo público, sem necessidade de login;
-- cadastro e login de alunos;
+- login de alunos com CPF (contas provisionadas pela coordenação);
 - catálogo autenticado com busca, filtros e paginação;
 - consulta de disponibilidade por período;
 - linha do tempo dos períodos reservados;
@@ -146,7 +146,7 @@ Na versão documentada, o resultado esperado é **24 testes aprovados e nenhuma 
 | Área | Visitante | Aluno | Administrador |
 |---|:---:|:---:|:---:|
 | Vitrine pública | ✓ | ✓ | ✓ |
-| Criar conta e entrar | ✓ | ✓ | ✓ |
+| Entrar | ✓ | ✓ | ✓ |
 | Catálogo autenticado | — | ✓ | ✓ |
 | Consultar item e disponibilidade | — | ✓ | ✓ |
 | Solicitar empréstimo | — | ✓ | ✓ |
@@ -277,38 +277,29 @@ Cada cartão mostra:
 
 ### 5.3 Solicitar a partir da vitrine
 
-O botão **Solicitar** leva à tela de login/cadastro. Depois de entrar, o sistema abre a página do item selecionado.
+O botão **Solicitar** leva à tela de login. Depois de entrar, o sistema abre a página do item selecionado.
 
 > A vitrine não mostra nomes de alunos, CPFs, datas de empréstimo ou histórico. Esses dados só aparecem para usuários autenticados e autorizados.
 
 ---
 
-## 6. Para o aluno: criar conta e entrar
+## 6. Para o aluno: entrar
 
-### 6.1 Criar conta
+As contas são criadas pela coordenação do ICET; o aluno não cria a própria conta. Se o CPF ainda não estiver cadastrado, procure a secretaria do instituto.
 
-1. Abra **Entrar ou criar conta**.
-2. Selecione a aba **Criar conta**.
-3. Preencha:
-   - **Nome completo:** mínimo de 3 caracteres;
-   - **CPF:** único no sistema;
-   - **Senha:** mínimo de 8 caracteres, com pelo menos uma letra e um número.
-4. Clique em **Criar conta**.
+### 6.1 Entrar
 
-O cadastro já abre a sessão e leva ao catálogo. Todo novo cadastro recebe o perfil **Aluno**.
-
-### 6.2 Entrar
-
-1. Na aba **Entrar**, informe CPF e senha.
-2. Clique em **Entrar**.
+1. Abra **Entrar** no cabeçalho.
+2. Informe o **CPF** e a **senha**.
+3. Clique em **Entrar**.
 
 Após entrar, o cabeçalho mostra **Catálogo**, **Meus empréstimos**, o sino de notificações e o botão **Sair**. O perfil administrador também vê **Administração** e **Painel**.
 
-### 6.3 Sair
+### 6.2 Sair
 
 Clique em **Sair** no canto superior direito. A sessão será encerrada e você voltará à vitrine pública.
 
-### 6.4 Sessão expirada
+### 6.3 Sessão expirada
 
 A sessão expira após oito horas sem atividade. Se isso acontecer, entre novamente. O sistema tenta preservar a página de destino para você continuar de onde parou.
 
@@ -768,7 +759,7 @@ Não. Os avisos aparecem no sino interno do sistema.
 
 ### 19.8 Posso criar um administrador pela tela?
 
-Não. O cadastro público cria apenas perfil Aluno. O perfil Administrador é provisionado no banco, inicialmente pelo `seed.sql`.
+Não. A interface não cria contas: as contas de aluno são provisionadas pela coordenação. O perfil Administrador é criado no banco, inicialmente pelo `seed.sql`.
 
 ### 19.9 Por que a fila e a lista administrativa carregam no máximo 50 registros?
 

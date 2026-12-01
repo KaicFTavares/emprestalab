@@ -121,7 +121,7 @@ O Quadro 3 detalha as restrições de integridade que serão declaradas no scrip
 [quadro: Restrições de integridade do modelo relacional | 17,20,23,40]
 | Tabela | Chave primária | Chaves estrangeiras | Restrições |
 |---|---|---|---|
-| usuarios | id | — | email UNIQUE e NOT NULL; perfil restrito a ALUNO ou ADMIN |
+| usuarios | id | — | cpf UNIQUE e NOT NULL; perfil restrito a ALUNO ou ADMIN |
 | categorias | id | — | nome UNIQUE e NOT NULL |
 | itens | id | categoria_id → categorias(id) | quantidade_total maior ou igual a zero; ativo com valor padrão verdadeiro |
 | emprestimos | id | usuario_id, item_id e aprovador_id | status restrito aos valores do fluxo; data_prevista posterior à data de retirada |

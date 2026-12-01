@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Login e cadastro — login.html
+   Login — login.html
    ========================================================================== */
 
 'use strict';
@@ -45,37 +45,32 @@ function limparErros(formulario) {
   });
 }
 
-/** Alterna entre as abas Entrar e Criar conta. */
-function trocarAba(aba) {
-  const ehLogin = aba === 'entrar';
-
-  $('#form-login').hidden = !ehLogin;
-  $('#form-cadastro').hidden = ehLogin;
-
-  const botaoLogin = $('#aba-entrar');
-  const botaoCadastro = $('#aba-cadastrar');
-  botaoLogin.className = ehLogin ? 'btn btn--primario' : 'btn btn--contorno';
-  botaoCadastro.className = ehLogin ? 'btn btn--contorno' : 'btn btn--primario';
-  botaoLogin.setAttribute('aria-selected', String(ehLogin));
-  botaoCadastro.setAttribute('aria-selected', String(!ehLogin));
-
-  limparErros($('#form-login'));
-  limparErros($('#form-cadastro'));
+/** Formata um CPF parcial sem exigir os 11 dígitos. */
+function formatarCpfParcial(digitos) {
+  if (digitos.length > 9) {
+    return `${digitos.slice(0, 3)}.${digitos.slice(3, 6)}.${digitos.slice(6, 9)}-${digitos.slice(9)}`;
+  }
+  if (digitos.length > 6) {
+    return `${digitos.slice(0, 3)}.${digitos.slice(3, 6)}.${digitos.slice(6)}`;
+  }
+  if (digitos.length > 3) {
+    return `${digitos.slice(0, 3)}.${digitos.slice(3)}`;
+  }
+  return digitos;
 }
 
-/** Aplica a máscara ___.___.___-__ enquanto a pessoa digita. */
+/**
+ * Aplica a máscara ___.___.___-__ enquanto a pessoa digita ou cola.
+ *
+ * O campo não usa o atributo maxlength: o navegador truncaria o texto colado
+ * antes de esta função remover espaços e pontuação. Era isso que fazia um CPF
+ * copiado com um espaço no começo perder o último dígito.
+ */
 function mascararCampoCpf(entrada) {
   entrada.addEventListener('input', () => {
     const digitos = entrada.value.replace(/\D/g, '').slice(0, 11);
-    let formatado = digitos;
-    if (digitos.length > 9) {
-      formatado = `${digitos.slice(0, 3)}.${digitos.slice(3, 6)}.${digitos.slice(6, 9)}-${digitos.slice(9)}`;
-    } else if (digitos.length > 6) {
-      formatado = `${digitos.slice(0, 3)}.${digitos.slice(3, 6)}.${digitos.slice(6)}`;
-    } else if (digitos.length > 3) {
-      formatado = `${digitos.slice(0, 3)}.${digitos.slice(3)}`;
-    }
-    entrada.value = formatado;
+    const formatado = formatarCpfParcial(digitos);
+    if (entrada.value !== formatado) entrada.value = formatado;
   });
 }
 
@@ -84,34 +79,17 @@ function validarLogin() {
   let valido = true;
   const cpf = $('#login-cpf');
   const senha = $('#login-senha');
+  const digitosCpf = cpf.value.replace(/\D/g, '');
 
-  if (!validarCpf(cpf.value)) {
-    marcarErro(cpf, 'Informe um CPF válido.');
+  if (digitosCpf.length !== 11) {
+    marcarErro(cpf, 'Informe os 11 dígitos do CPF.');
+    valido = false;
+  } else if (!validarCpf(digitosCpf)) {
+    marcarErro(cpf, 'CPF inválido: confira os números digitados.');
     valido = false;
   }
   if (senha.value.length < 8) {
     marcarErro(senha, 'A senha precisa ter pelo menos 8 caracteres.');
-    valido = false;
-  }
-  return valido;
-}
-
-function validarCadastro() {
-  let valido = true;
-  const nome = $('#cad-nome');
-  const cpf = $('#cad-cpf');
-  const senha = $('#cad-senha');
-
-  if (nome.value.trim().length < 3) {
-    marcarErro(nome, 'Informe seu nome completo.');
-    valido = false;
-  }
-  if (!validarCpf(cpf.value)) {
-    marcarErro(cpf, 'Confira o CPF: o dígito verificador não confere.');
-    valido = false;
-  }
-  if (senha.value.length < 8 || !/[A-Za-z]/.test(senha.value) || !/\d/.test(senha.value)) {
-    marcarErro(senha, 'Use no mínimo 8 caracteres, com uma letra e um número.');
     valido = false;
   }
   return valido;
@@ -128,10 +106,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     return;
   }
 
-  $('#aba-entrar').addEventListener('click', () => trocarAba('entrar'));
-  $('#aba-cadastrar').addEventListener('click', () => trocarAba('cadastrar'));
   mascararCampoCpf($('#login-cpf'));
-  mascararCampoCpf($('#cad-cpf'));
 
   $('#form-login').addEventListener('submit', async (evento) => {
     evento.preventDefault();
@@ -144,7 +119,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     try {
       await api.criar('/auth/login', {
-        cpf: $('#login-cpf').value,
+        cpf: $('#login-cpf').value.replace(/\D/g, ''),
         senha: $('#login-senha').value,
       });
       window.location.href = destinoAposLogin();
@@ -152,29 +127,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       mostrarErroGeral(erro.message);
       botao.disabled = false;
       botao.textContent = 'Entrar';
-    }
-  });
-
-  $('#form-cadastro').addEventListener('submit', async (evento) => {
-    evento.preventDefault();
-    limparErros($('#form-cadastro'));
-    if (!validarCadastro()) return;
-
-    const botao = $('#botao-cadastro');
-    botao.disabled = true;
-    botao.textContent = 'Criando conta…';
-
-    try {
-      await api.criar('/auth/cadastro', {
-        nome: $('#cad-nome').value.trim(),
-        cpf: $('#cad-cpf').value,
-        senha: $('#cad-senha').value,
-      });
-      window.location.href = destinoAposLogin();
-    } catch (erro) {
-      mostrarErroGeral(erro.message);
-      botao.disabled = false;
-      botao.textContent = 'Criar conta';
     }
   });
 });

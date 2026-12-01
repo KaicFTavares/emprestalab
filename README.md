@@ -13,7 +13,7 @@ Repositório: <https://github.com/KaicFTavares/emprestalab>
 O EmprestaLab possui:
 
 - vitrine pública do catálogo, sem login;
-- cadastro, login, logout e sessão persistida no PostgreSQL;
+- login por CPF, logout e sessão persistida no PostgreSQL;
 - catálogo autenticado com busca, filtros e paginação;
 - disponibilidade calculada por período, linha do tempo e próxima data livre;
 - fluxo de solicitação, aprovação, recusa, retirada, devolução e cancelamento;
@@ -180,6 +180,8 @@ Acesse <http://localhost:3000>.
 | Administrador | `529.483.716-19` | `Admin@2026` |
 | Aluno | `184.726.395-09` | `Aluno@2026` |
 | Aluno | `736.159.482-46` | `Aluno@2026` |
+
+As contas são provisionadas pela coordenação (ou pelo `seed.sql`); a interface não oferece autocadastro. O CPF identifica o aluno no acesso.
 
 O seed inclui item sem unidades, solicitação pendente, empréstimo em uso, empréstimo atrasado e histórico de devolução.
 

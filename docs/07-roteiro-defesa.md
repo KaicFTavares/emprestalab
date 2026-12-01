@@ -67,7 +67,7 @@
 
 ### 00:35–01:20 — login e área administrativa
 
-1. Clicar em **Entrar ou criar conta**.
+1. Clicar em **Entrar**.
 2. Entrar com `529.483.716-19` e `Admin@2026`.
 3. Mostrar o cabeçalho com **Catálogo**, **Meus empréstimos**, **Administração**, **Painel** e o sino.
 4. Abrir **Administração**.

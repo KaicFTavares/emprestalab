@@ -22,10 +22,10 @@ O EmprestaLab controla o empréstimo de componentes e equipamentos dos laborató
 | Perfil | Quem é | O que pode fazer |
 |---|---|---|
 | **Visitante** | qualquer pessoa, sem conta | ver a vitrine e o catálogo público |
-| **Aluno** | quem se cadastrou | solicitar, acompanhar, cancelar e receber avisos |
+| **Aluno** | estudante com CPF cadastrado pela coordenação | solicitar, acompanhar, cancelar e receber avisos |
 | **Administrador** | coordenação / técnico do laboratório | tudo do aluno + aprovar, recusar, registrar retirada e devolução, cadastrar itens e ver o painel |
 
-O perfil **não é escolhido no cadastro**. Todo cadastro novo nasce `ALUNO`; o perfil administrativo só existe nos usuários criados pelo `seed.sql`. Isso é proposital: se a tela pudesse pedir "sou admin", qualquer pessoa seria.
+O perfil **não é escolhido no login**. As contas de aluno são provisionadas pela coordenação; o perfil administrativo só existe nos usuários criados pelo `seed.sql`. Isso é proposital: se a tela pudesse pedir "sou admin", qualquer pessoa seria.
 
 ### Contas de demonstração
 
@@ -75,19 +75,9 @@ Se ele tentar abrir `/painel.html` direto pela URL, o servidor responde **401** 
 
 # Nível 2 — O aluno
 
-## 2.1 Criar conta
+## 2.1 Antes de entrar
 
-![Criar conta](../img/estudo/cadastro.png)
-
-1. Abra **Entrar** no cabeçalho.
-2. Clique na aba **Criar conta**.
-3. Preencha:
-   - **Nome completo** — mínimo 3 caracteres;
-   - **CPF** — a máscara `___.___.___-__` é aplicada enquanto você digita;
-   - **Senha** — mínimo 8 caracteres, com pelo menos uma letra e um número.
-4. Clique em **Criar conta**.
-
-Ao terminar, você já entra logado e cai no catálogo.
+A interface não oferece autocadastro. A coordenação do ICET provisiona a conta do aluno com o CPF; se o CPF ainda não estiver cadastrado, procure a secretaria do instituto. Isso evita que qualquer pessoa crie uma conta em nome de outra.
 
 ### Por que CPF e não e-mail
 
@@ -95,15 +85,21 @@ O RU Digital da UFAM usa CPF. A coordenação do ICET também identifica o aluno
 
 ### O que acontece se o CPF for inválido
 
-O sistema confere o **dígito verificador** (algoritmo módulo 11). `111.111.111-11` é recusado mesmo "passando na conta", porque é sequência repetida. Se você digitar `123.456.789-00`, a resposta é:
+O sistema confere o **dígito verificador** (algoritmo módulo 11). `111.111.111-11` é recusado mesmo "passando na conta", porque é sequência repetida. Na tela de login, se faltar algum dígito aparece:
 
-> **Informe um CPF válido, com 11 dígitos e o dígito verificador correto.**
+> **Informe os 11 dígitos do CPF.**
 
-### O que acontece se o CPF já existir
+Se os 11 dígitos estiverem presentes mas a conta não fechar, aparece:
 
-> **Este CPF já está cadastrado. Entre com a conta existente ou procure a coordenação.**
+> **CPF inválido: confira os números digitados.**
 
-O sistema guarda o CPF só com os 11 dígitos. Por isso `529.483.716-19` e `52948371619` são o **mesmo** cadastro — não dá para criar dois.
+### O que acontece se o CPF não estiver cadastrado
+
+O login responde com a mesma mensagem usada para senha errada, para não revelar quais CPFs existem no sistema:
+
+> **CPF ou senha incorretos. Confira os dados e tente novamente.**
+
+Nesse caso, procure a coordenação para verificar o cadastro. O sistema guarda o CPF só com os 11 dígitos; por isso `529.483.716-19` e `52948371619` são o **mesmo** cadastro.
 
 ## 2.2 Entrar
 
